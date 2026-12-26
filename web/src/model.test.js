@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { distanceToScene, radiusToScene, moonDistanceToScene, compressedPosition, truePosition, trueRadius, spinAngle, formatValue, AU_KM } from "./model.js";
+import { scenePositionInto, scenePosition, distanceToScene, radiusToScene, moonDistanceToScene, compressedPosition, truePosition, trueRadius, spinAngle, formatValue, AU_KM } from "./model.js";
 
 test("distance mapping is monotonic and anchored at Mercury's mean distance", () => {
   assert.equal(distanceToScene(57.9), 12);
@@ -35,4 +35,11 @@ test("retrograde spin has the opposite sign", () => {
 test("formatValue", () => {
   assert.equal(formatValue(142984), "142,984");
   assert.equal(formatValue(0.642), "0.642");
+});
+test("scenePositionInto agrees with scenePosition in both modes", () => {
+  const p = [1.3, -2.1, 0.4], out = new Float32Array(3);
+  for (const mode of ["true", "compressed"]) {
+    scenePositionInto(...p, mode, out, 0);
+    scenePosition(p, mode).forEach((v, i) => assert.ok(Math.abs(out[i] - v) < 1e-4, mode));
+  }
 });

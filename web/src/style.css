@@ -24,3 +24,4 @@ button:hover { border-color: var(--muted); }
 #status { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted); }
 .label { color: var(--fg); font-size: 12px; text-shadow: 0 0 4px #000, 0 0 2px #000; padding-top: 18px; pointer-events: none; white-space: nowrap; }
 .label.selected { color: #ffd479; font-weight: 600; }
+#credits { position: fixed; top: 46px; left: 16px; color: var(--muted); font-size: 11px; pointer-events: none; max-width: 70%; }

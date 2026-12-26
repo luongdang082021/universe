@@ -247,6 +247,39 @@
       "expect": [
         "mission.cassini-huygens"
       ]
+    },
+    {
+      "q": "độ lệch tâm và chu kỳ quỹ đạo của sao chổi Halley",
+      "expect": [
+        "body.halley-comet.orbit",
+        "body.halley-comet"
+      ]
+    },
+    {
+      "q": "Halley's comet orbital elements perihelion distance",
+      "expect": [
+        "body.halley-comet.orbit",
+        "body.halley-comet"
+      ]
+    },
+    {
+      "q": "bán kính vành A và vành B của Sao Thổ",
+      "expect": [
+        "body.saturn"
+      ]
+    },
+    {
+      "q": "texture license attribution Solar System Scope",
+      "expect": [
+        "concept.texture-credits"
+      ]
+    },
+    {
+      "q": "how many asteroids are in the sample used for the belt",
+      "expect": [
+        "body.asteroid-belt.sample",
+        "body.asteroid-belt"
+      ]
     }
   ]
 }

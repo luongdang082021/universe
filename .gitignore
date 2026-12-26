@@ -4,3 +4,4 @@ web/dist/
 .DS_Store
 web/public/data/bodies.json
 web/public/rag/
+web/public/data/main-belt-sample.json

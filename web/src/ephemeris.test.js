@@ -2,7 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { heliocentricPosition, solveKepler, inValidRange, moonPosition } from "./ephemeris.js";
+import { heliocentricPosition, solveKepler, inValidRange, moonPosition, osculatingPosition, osculatingPath, propagateSample } from "./ephemeris.js";
 
 const load = (p) => JSON.parse(readFileSync(new URL(`../../sources/${p}`, import.meta.url), "utf8"));
 const elems = load("jpl-ssd/elements.json");
@@ -45,4 +45,31 @@ test("Moon stays within its apsides", () => {
     const r = norm(moonPosition(m, 2451545 + d));
     assert.ok(r >= m.a_au * (1 - m.e) * 0.999 && r <= m.a_au * (1 + m.e) * 1.001);
   }
+});
+
+// ---- small bodies, from the corpus-generated JPL SBDB data (sources/jpl-sbdb)
+const halleyDoc = readFileSync(new URL("../../corpus/bodies/halley-comet.orbit.en.md", import.meta.url), "utf8");
+const halley = Object.fromEntries([...halleyDoc.matchAll(/^  (\w+): ([-\d.e]+)$/gm)].map((m) => [m[1], Number(m[2])]));
+const halleyElems = { semi_major_axis_au: halley.semi_major_axis_au, eccentricity: halley.eccentricity, inclination_deg: halley.inclination_deg, node_deg: halley.node_deg, arg_perihelion_deg: halley.arg_perihelion_deg, mean_anomaly_deg: halley.mean_anomaly_deg, epoch_jd: halley.epoch_jd, period_days: halley.period_days };
+
+test("Halley: distance equals the perihelion distance at the perihelion time, aphelion distance half a period later", () => {
+  assert.ok(Math.abs(norm(osculatingPosition(halleyElems, halley.perihelion_time_jd)) - halley.perihelion_au) < 1e-3);
+  const Q = halley.semi_major_axis_au * (1 + halley.eccentricity);
+  assert.ok(Math.abs(norm(osculatingPosition(halleyElems, halley.perihelion_time_jd + halley.period_days / 2)) - Q) < 0.05);
+});
+test("Halley: perihelion in Feb 1986 (JD 2446470) matches the known 1986 passage", () => {
+  assert.ok(Math.abs(halley.perihelion_time_jd - 2446469.97) < 0.1);
+});
+test("osculating path stays on the ellipse (r between q and Q)", () => {
+  const q = halley.semi_major_axis_au * (1 - halley.eccentricity), Q = halley.semi_major_axis_au * (1 + halley.eccentricity);
+  for (const p of osculatingPath(halleyElems, 64)) { const r = norm(p); assert.ok(r >= q * 0.999 && r <= Q * 1.001); }
+});
+test("belt sample: every asteroid stays between its perihelion and aphelion", () => {
+  const sample = JSON.parse(readFileSync(new URL("../../sources/jpl-sbdb/main-belt-sample.json", import.meta.url), "utf8"));
+  const out = propagateSample(sample.rows, sample.epoch_jd, sample.epoch_jd + 5000, new Float32Array(3 * sample.rows.length));
+  sample.rows.forEach(([a, e], k) => {
+    const r = Math.hypot(out[3 * k], out[3 * k + 1], out[3 * k + 2]);
+    assert.ok(r >= a * (1 - e) - 1e-3 && r <= a * (1 + e) + 1e-3, `asteroid ${k}`);
+  });
+  assert.equal(sample.rows.length, 1500);
 });

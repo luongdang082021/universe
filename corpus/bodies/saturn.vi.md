@@ -43,6 +43,14 @@ data:
   moons: 274
   ring_system: Yes
   magnetic_field: Yes
+  rings:
+    d_inner_km: 66900
+    c_inner_km: 74658
+    b_inner_km: 91975
+    b_outer_km: 117507
+    a_inner_km: 122340
+    a_outer_km: 136780
+    f_ring_km: 139826
   elements:
     a:
       - 9.53667594
@@ -101,6 +109,15 @@ Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp
 - L (kinh độ trung bình): 49.95424423 ° (tốc độ 1222.49362201 °/thế kỷ)
 - ϖ (kinh độ cận điểm): 92.59887831 ° (tốc độ -0.41897216 °/thế kỷ)
 - Ω (kinh độ điểm mọc): 113.66242448 ° (tốc độ -0.28867794 °/thế kỷ)
+
+## Hệ vành (bán kính tính từ tâm)
+
+- Vành D: 66,900 km
+- Vành C: 74,658 - 91,975 km
+- Vành B: 91,975 - 117,507 km
+- Vành A: 122,340 - 136,780 km
+- Mép trong vành D / mép ngoài vành A: 66,900 / 136,780 km
+- Vành F: 139,826 km
 
 ## Ghi chú nguồn
 

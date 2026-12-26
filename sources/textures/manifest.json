@@ -1,0 +1,76 @@
+{
+ "source": {
+  "name": "Solar System Scope textures",
+  "url": "https://www.solarsystemscope.com/textures/",
+  "retrieved": "2026-12-27"
+ },
+ "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); based on NASA elevation and imagery data",
+ "resolution": "2k",
+ "files": {
+  "sun": {
+   "file": "2k_sun.jpg",
+   "bytes": 822427,
+   "sha1": "0833ed7cb52d4e0e3d7174e1d26f73d21fcb8a10"
+  },
+  "mercury": {
+   "file": "2k_mercury.jpg",
+   "bytes": 872555,
+   "sha1": "6f832f061a9c5689a0bd5bd68ff29f49ffc65d29"
+  },
+  "venus": {
+   "file": "2k_venus_atmosphere.jpg",
+   "bytes": 229696,
+   "sha1": "22cf75fcbbbf65433a8dcc9e04fb04cbf98c4369"
+  },
+  "earth": {
+   "file": "2k_earth_daymap.jpg",
+   "bytes": 463087,
+   "sha1": "67397b2a33b1c6673ea50af3bfda4244b078b820"
+  },
+  "earth-clouds": {
+   "file": "2k_earth_clouds.jpg",
+   "bytes": 965676,
+   "sha1": "5dde546d7e053eace71779e26289f84f32f48828"
+  },
+  "moon": {
+   "file": "2k_moon.jpg",
+   "bytes": 1053869,
+   "sha1": "456ef7331c9230955de3b7c22346af6c613f7d3a"
+  },
+  "mars": {
+   "file": "2k_mars.jpg",
+   "bytes": 750547,
+   "sha1": "4dbaccfc147c10b70b9905683498fcd24a11af8e"
+  },
+  "jupiter": {
+   "file": "2k_jupiter.jpg",
+   "bytes": 498976,
+   "sha1": "11ebb1d50e85505005cd5f13309c0bd6ee16b268"
+  },
+  "saturn": {
+   "file": "2k_saturn.jpg",
+   "bytes": 199916,
+   "sha1": "26b1ded029fabdd7e98dc607ecc17abcc96dd03e"
+  },
+  "saturn-ring": {
+   "file": "2k_saturn_ring_alpha.png",
+   "bytes": 12119,
+   "sha1": "50e43ed88548941eb8638c3ca995a8e7fa77af4d"
+  },
+  "uranus": {
+   "file": "2k_uranus.jpg",
+   "bytes": 77751,
+   "sha1": "39fba155ca70e51da9224b9653cbc598b0c41be1"
+  },
+  "neptune": {
+   "file": "2k_neptune.jpg",
+   "bytes": 241580,
+   "sha1": "4ff333c5cccc045dca033bdf1ae24719b26f053b"
+  },
+  "milky-way": {
+   "file": "2k_stars_milky_way.jpg",
+   "bytes": 251454,
+   "sha1": "20f8d2530941fa2671f3475abe88e48cdc062f0f"
+  }
+ }
+}

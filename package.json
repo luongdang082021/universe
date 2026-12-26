@@ -21,13 +21,18 @@
     "stats": "node tools/stats.mjs",
     "golden": "node tools/golden.mjs",
     "export-rag": "node tools/export-rag.mjs",
-    "check": "node tools/check.mjs"
+    "check": "node tools/check.mjs",
+    "screenshot": "node tools/screenshot.mjs",
+    "budget": "node tools/budget.mjs",
+    "ingest:textures": "node tools/ingest-textures.mjs",
+    "ingest:small-bodies": "node tools/ingest-small-bodies.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",
     "yaml": "^2.6.0"
   },
   "devDependencies": {
-    "@huggingface/transformers": "^4.3.2"
+    "@huggingface/transformers": "^4.3.2",
+    "puppeteer-core": "^24.43.1"
   }
 }

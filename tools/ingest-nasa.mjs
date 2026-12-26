@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { root, readDoc } from "./lib/corpus.mjs";
 
 const BASE = "https://nssdc.gsfc.nasa.gov/planetary/factsheet/";
-const PAGES = { "planetary-factsheet.html": "", "sunfact.html": "sunfact.html" };
+const PAGES = { "planetary-factsheet.html": "", "sunfact.html": "sunfact.html", "satringfact.html": "satringfact.html" };
 const offline = process.argv.includes("--offline");
 const srcDir = join(root, "sources", "nasa-nssdca");
 const today = new Date().toLocaleDateString("sv-SE"); // local YYYY-MM-DD
@@ -120,6 +120,16 @@ const SUN_FIELDS = [
 ];
 bodies.sun = { data: Object.fromEntries(SUN_FIELDS.map(([l, k]) => [k, sr(l)])) };
 
+// ---- Saturn rings (satringfact.html): edge radii used by the web to place the ring texture
+{
+  const rr = rowsOf(html["satringfact.html"]);
+  const edge = (label) => { const r = rr.find((x) => x[0] === label); if (!r) throw new Error(`rings: missing ${label}`); return val(r[1]); };
+  bodies.saturn.data.rings = {
+    d_inner_km: edge("D inner edge"), c_inner_km: edge("C inner edge"), b_inner_km: edge("B inner edge"),
+    b_outer_km: edge("B outer edge"), a_inner_km: edge("A inner edge"), a_outer_km: edge("A outer edge"), f_ring_km: edge("F ring"),
+  };
+}
+
 // ---- JPL Keplerian elements (Table 1), merged into data.elements for the 8 planets
 const jpl = JSON.parse(readFileSync(join(root, "sources", "jpl-ssd", "elements.json"), "utf8"));
 for (const [slug, el] of Object.entries(jpl.planets)) bodies[slug].data.elements = el;
@@ -153,6 +163,8 @@ function render(slug, lang) {
   const el = data.elements;
   const ELN = { a: ["a (bán kính quỹ đạo lớn)", "a (semi-major axis)", "au"], e: ["e (độ lệch tâm)", "e (eccentricity)", ""], I: ["I (độ nghiêng quỹ đạo)", "I (inclination)", "°"], L: ["L (kinh độ trung bình)", "L (mean longitude)", "°"], long_peri: ["ϖ (kinh độ cận điểm)", "ϖ (longitude of perihelion)", "°"], long_node: ["Ω (kinh độ điểm mọc)", "Ω (longitude of ascending node)", "°"] };
   const elSection = el ? `\n## ${lang === "vi" ? "Yếu tố quỹ đạo Kepler (J2000)" : "Keplerian orbital elements (J2000)"}\n\n${lang === "vi" ? "Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000." + (slug === "earth" ? " Với Trái Đất, đây là tâm khối Trái Đất-Mặt Trăng." : "") : "Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000." + (slug === "earth" ? " For Earth these are the Earth-Moon barycenter elements." : "")}\n\n${Object.entries(ELN).map(([k, [v, e, u]]) => `- ${lang === "vi" ? v : e}: ${el[k][0]}${u ? " " + u : ""} (${lang === "vi" ? "tốc độ" : "rate"} ${el[k][1]}${u ? " " + u : ""}/${lang === "vi" ? "thế kỷ" : "century"})`).join("\n")}\n` : "";
+  const rg = data.rings;
+  const ringSection = rg ? `\n## ${lang === "vi" ? "Hệ vành (bán kính tính từ tâm)" : "Ring system (radii from the planet's center)"}\n\n${[["D", rg.d_inner_km, null], ["C", rg.c_inner_km, rg.b_inner_km], ["B", rg.b_inner_km, rg.b_outer_km], ["A", rg.a_inner_km, rg.a_outer_km]].map(([n, i, o]) => `- ${lang === "vi" ? "Vành" : "Ring"} ${n}: ${num(i)}${o ? ` - ${num(o)}` : ""} km`).join("\n")}\n- ${lang === "vi" ? "Mép trong vành D / mép ngoài vành A" : "D ring inner edge / A ring outer edge"}: ${num(rg.d_inner_km)} / ${num(rg.a_outer_km)} km\n- ${lang === "vi" ? "Vành F" : "F ring"}: ${num(rg.f_ring_km)} km\n` : "";
   const links = slug === "sun" ? Object.keys(NAMES).filter((s) => s !== "sun" && s !== "moon").map((s) => `body.${s}`)
     : [n.parent ? `body.${n.parent}` : "body.sun", ...(slug === "earth" ? ["body.moon"] : [])];
   const fm = {
@@ -163,7 +175,7 @@ function render(slug, lang) {
     license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams" + (data.elements ? "; NASA/JPL-Caltech" : ""),
     data,
   };
-  return `---\n${yamlStringify(fm)}---\n\n# ${n[lang]}\n\n${intro}\n\n## ${H[0]}\n\n${fields.map(line).join("\n")}\n${elSection}\n## ${H[1]}\n\n${note}\n`;
+  return `---\n${yamlStringify(fm)}---\n\n# ${n[lang]}\n\n${intro}\n\n## ${H[0]}\n\n${fields.map(line).join("\n")}\n${elSection}${ringSection}\n## ${H[1]}\n\n${note}\n`;
 }
 
 

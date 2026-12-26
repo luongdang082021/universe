@@ -1,0 +1,7 @@
+{
+  "_note": "Static size budget for web/dist (checked by tools/budget.mjs, part of `npm run check -- --web`). Runtime frame-rate on real GPUs is NOT covered here.",
+  "js_gzip_kb": 200,
+  "css_gzip_kb": 10,
+  "textures_mib": 8,
+  "data_kib": 400
+}

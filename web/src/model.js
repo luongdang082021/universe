@@ -33,6 +33,15 @@ export function truePosition(p) {
 export function scenePosition(p, mode) {
   return mode === "true" ? truePosition(p) : compressedPosition(p);
 }
+// Allocation-free variant for thousands of points: writes the scene position of au vector (x, y, z) into out[o..o+2].
+export function scenePositionInto(x, y, z, mode, out, o) {
+  let k = TRUE_UNITS_PER_AU;
+  if (mode !== "true") {
+    const r = Math.hypot(x, y, z);
+    k = r === 0 ? 0 : distanceToScene((r * AU_KM) / 1e6) / r;
+  }
+  out[o] = x * k; out[o + 1] = z * k; out[o + 2] = -y * k;
+}
 export function trueRadius(radiusKm) {
   return (radiusKm / AU_KM) * TRUE_UNITS_PER_AU;
 }

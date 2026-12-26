@@ -1,5 +1,5 @@
 // Manage plan / ADR / design documents so planning stays data in the corpus (ADR-0001).
-//   node tools/plan.mjs new <plan|adr|design> "Title" [--lang vi|en] [--phase N] [--tags a,b] [--links id,id]
+//   node tools/plan.mjs new <plan|adr|design> "Title" [--lang vi|en] [--phase N] [--slug s] [--tags a,b] [--links id,id]
 //   node tools/plan.mjs status <id> <draft|active|done|superseded>
 //   node tools/plan.mjs list [--type plan|decision|design] [--status active]
 import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
@@ -25,7 +25,7 @@ if (cmd === "new") {
   const [dir, type, prefix] = KINDS[kind];
   const lang = flags.lang ?? "vi";
   if (!["vi", "en"].includes(lang)) fail("--lang must be vi or en");
-  const slug = slugify(title);
+  const slug = flags.slug ?? slugify(title);
   if (!slug) fail("title produces an empty slug");
   let id, fileBase, heading = title;
   if (kind === "adr") {

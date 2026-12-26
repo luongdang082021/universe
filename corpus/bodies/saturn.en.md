@@ -43,6 +43,14 @@ data:
   moons: 274
   ring_system: Yes
   magnetic_field: Yes
+  rings:
+    d_inner_km: 66900
+    c_inner_km: 74658
+    b_inner_km: 91975
+    b_outer_km: 117507
+    a_inner_km: 122340
+    a_outer_km: 136780
+    f_ring_km: 139826
   elements:
     a:
       - 9.53667594
@@ -101,6 +109,15 @@ Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). 
 - L (mean longitude): 49.95424423 ° (rate 1222.49362201 °/century)
 - ϖ (longitude of perihelion): 92.59887831 ° (rate -0.41897216 °/century)
 - Ω (longitude of ascending node): 113.66242448 ° (rate -0.28867794 °/century)
+
+## Ring system (radii from the planet's center)
+
+- Ring D: 66,900 km
+- Ring C: 74,658 - 91,975 km
+- Ring B: 91,975 - 117,507 km
+- Ring A: 122,340 - 136,780 km
+- D ring inner edge / A ring outer edge: 66,900 / 136,780 km
+- F ring: 139,826 km
 
 ## Source notes
 

@@ -73,3 +73,44 @@ export function moonPosition({ a_au, e, incDeg, periodDays, phase0 = 0, nodeDeg 
     Math.sin(I) * yp,
   ];
 }
+
+// ---- osculating two-body orbits (comets, asteroids): elements at an epoch, propagated with mean motion only.
+// Accurate near the epoch; planetary perturbations are ignored (stated in the corpus docs).
+const GAUSS_DEG_PER_DAY = 0.9856076686; // mean motion of a = 1 au (k * 180/pi)
+function rotateToEcliptic(xp, yp, I, node, omega) {
+  const cw = Math.cos(omega), sw = Math.sin(omega), cO = Math.cos(node), sO = Math.sin(node), cI = Math.cos(I), sI = Math.sin(I);
+  return [
+    (cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
+    (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp,
+    sw * sI * xp + cw * sI * yp,
+  ];
+}
+export function meanMotionDegPerDay(a_au, period_days) { return period_days ? 360 / period_days : GAUSS_DEG_PER_DAY / Math.pow(a_au, 1.5); }
+
+// o: { semi_major_axis_au, eccentricity, inclination_deg, node_deg, arg_perihelion_deg, mean_anomaly_deg, epoch_jd, period_days? }
+export function osculatingPosition(o, jd) {
+  const n = meanMotionDegPerDay(o.semi_major_axis_au, o.period_days);
+  const M = (o.mean_anomaly_deg + n * (jd - o.epoch_jd)) * RAD;
+  const E = solveKepler(M, o.eccentricity);
+  const a = o.semi_major_axis_au, e = o.eccentricity;
+  return rotateToEcliptic(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), o.inclination_deg * RAD, o.node_deg * RAD, o.arg_perihelion_deg * RAD);
+}
+export function osculatingPath(o, n = 512) {
+  const a = o.semi_major_axis_au, e = o.eccentricity;
+  return Array.from({ length: n }, (_, k) => {
+    const E = (k / n) * 2 * Math.PI;
+    return rotateToEcliptic(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), o.inclination_deg * RAD, o.node_deg * RAD, o.arg_perihelion_deg * RAD);
+  });
+}
+
+// Many asteroids at once: rows of [a, e, i, node, argPeri, M0] (deg) at epochJd -> out = Float32Array(3 * rows.length), au.
+export function propagateSample(rows, epochJd, jd, out) {
+  const dt = jd - epochJd;
+  for (let k = 0; k < rows.length; k++) {
+    const [a, e, i, node, w, m0] = rows[k];
+    const E = solveKepler((m0 + (GAUSS_DEG_PER_DAY / Math.pow(a, 1.5)) * dt) * RAD, e);
+    const p = rotateToEcliptic(a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E), i * RAD, node * RAD, w * RAD);
+    out[3 * k] = p[0]; out[3 * k + 1] = p[1]; out[3 * k + 2] = p[2];
+  }
+  return out;
+}

@@ -15,7 +15,7 @@ const steps = [
   [`build${embed ? " + embed" : ""}`, ...node("tools/build.mjs", ...(embed ? ["--embed"] : []))],
   ["eval", ...node("tools/eval.mjs")],
   ["unit + accuracy tests", ...node("--test", "web/src/")],
-  ...(web ? [["web build", process.platform === "win32" ? "npm.cmd" : "npm", ["--prefix", "web", "run", "build"]]] : []),
+  ...(web ? [["web build", process.platform === "win32" ? "npm.cmd" : "npm", ["--prefix", "web", "run", "build"]], ["web size budget", process.execPath, ["tools/budget.mjs"]]] : []),
 ];
 let failed = null;
 for (const [name, cmd, args] of steps) {
