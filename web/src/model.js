@@ -51,7 +51,17 @@ export function spinAngle(rotationPeriodH, tDays) {
   return (TAU * tDays * 24) / rotationPeriodH;
 }
 
-export const SPEEDS = [1, 10, 30, 365, 3650]; // simulated days per real second
+// Simulated seconds per real second; 1 = real time. Default index 4 = 1 day/s.
+export const SPEEDS = [1, 60, 3600, 21600, 86400, 604800, 2592000, 31557600, 315576000];
+export const DEFAULT_SPEED_IDX = 4;
+
+// -> { value, unit } with unit in "x"|"s"|"min"|"h"|"d"|"y": the largest unit that gives a value >= 1 (1 = real time).
+export function speedParts(simSecPerSec) {
+  if (simSecPerSec === 1) return { value: 1, unit: "x" };
+  const units = [["y", 31557600], ["d", 86400], ["h", 3600], ["min", 60], ["s", 1]];
+  for (const [unit, sec] of units) if (simSecPerSec >= sec) return { value: simSecPerSec / sec, unit };
+  return { value: simSecPerSec, unit: "s" };
+}
 
 export function formatValue(v, digits = 3) {
   if (typeof v !== "number") return String(v);

@@ -7,7 +7,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { STR } from "./i18n.js";
 import { loadRag, enableSemantic, ask, bodySlug, describe } from "./rag.js";
-import { SPEEDS, AU_KM, radiusToScene, moonDistanceToScene, scenePosition, scenePositionInto, trueRadius, spinAngle, formatValue } from "./model.js";
+import { SPEEDS, DEFAULT_SPEED_IDX, speedParts, AU_KM, radiusToScene, moonDistanceToScene, scenePosition, scenePositionInto, trueRadius, spinAngle, formatValue } from "./model.js";
 import { J2000, jdFromDate, dateFromJd, inValidRange, heliocentricPosition, orbitPath, moonPosition, osculatingPosition, osculatingPath, propagateSample } from "./ephemeris.js";
 
 const BASE = import.meta.env.BASE_URL;
@@ -177,7 +177,7 @@ const bodyOf = (slug) => bodies.find((b) => b.slug === slug);
 
 // ---------- state & UI
 let jd = params.get("date") ? jdFromDate(new Date(params.get("date") + "T00:00:00Z")) : jdFromDate(new Date());
-let playing = !reducedMotion, speedIdx = 2, selected = null, followLocked = false;
+let playing = !reducedMotion, speedIdx = DEFAULT_SPEED_IDX, selected = null, followLocked = false;
 let rag = null, ragLoading = null, lastAsk = null; // browser RAG state (loaded lazily)
 const orbitOf = (b) => (b.isComet ? osculatingPath(b.data.data, 720) : orbitPath(b.data.data.elements, jd));
 
@@ -211,7 +211,10 @@ function renderStatic() {
   $("play").textContent = playing ? t().pause : t().play;
   $("now").textContent = t().now;
   $("lang").textContent = lang === "vi" ? "EN" : "VI";
-  $("speed-out").textContent = `${SPEEDS[speedIdx].toLocaleString("en-US")} ${t().daysPerSec}`;
+  $("speed").max = String(SPEEDS.length - 1);
+  $("speed").value = String(speedIdx);
+  const sp = speedParts(SPEEDS[speedIdx]);
+  $("speed-out").textContent = sp.unit === "x" ? t().realTime : `${sp.value.toLocaleString("en-US", { maximumFractionDigits: 1 })} ${t().units[sp.unit]}${t().perSec}`;
   $("credits").textContent = t().credits(beltRows?.length ?? 0);
   $("ask-toggle").textContent = t().ask.toggle;
   $("ask-q").placeholder = t().ask.placeholder;
@@ -464,7 +467,7 @@ function frame() {
   const raw = clock.getDelta();
   watchPerformance(raw);
   const dt = Math.min(raw, 0.1);
-  if (playing) jd += dt * SPEEDS[speedIdx];
+  if (playing) jd += dt * SPEEDS[speedIdx] / 86400;
   updatePositions();
   for (const b of bodies) {
     const rot = b.data.data.rotation_period_h;
@@ -481,7 +484,7 @@ function frame() {
     if (live && helio[selected.slug]) live.textContent = `${t().live}: ${Math.hypot(...helio[selected.slug]).toFixed(3)} au`;
   }
   const ok = inValidRange(jd);
-  $("clock").textContent = `${t().date}: ${dateFromJd(jd).toISOString().slice(0, 10)}${ok ? "" : ` ⚠ ${t().outOfRange}`}`;
+  $("clock").textContent = `${t().date}: ${(SPEEDS[speedIdx] < 86400 ? dateFromJd(jd).toISOString().replace("T", " ").slice(0, 19) + " UTC" : dateFromJd(jd).toISOString().slice(0, 10))}${ok ? "" : ` ⚠ ${t().outOfRange}`}`;
   $("clock").style.color = ok ? "" : "#ff8a7a";
   controls.update();
   if (fxOn) composer.render(); else renderer.render(scene, camera);

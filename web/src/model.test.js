@@ -43,3 +43,15 @@ test("scenePositionInto agrees with scenePosition in both modes", () => {
     scenePosition(p, mode).forEach((v, i) => assert.ok(Math.abs(out[i] - v) < 1e-4, mode));
   }
 });
+
+import { SPEEDS, DEFAULT_SPEED_IDX, speedParts } from "./model.js";
+test("speeds: ascending, real time first, labels use natural units", () => {
+  assert.equal(SPEEDS[0], 1);
+  assert.ok(SPEEDS.every((v, i) => i === 0 || v > SPEEDS[i - 1]));
+  assert.equal(SPEEDS[DEFAULT_SPEED_IDX], 86400);
+  assert.deepEqual(speedParts(1), { value: 1, unit: "x" });
+  assert.deepEqual(speedParts(60), { value: 1, unit: "min" });
+  assert.deepEqual(speedParts(21600), { value: 6, unit: "h" });
+  assert.deepEqual(speedParts(604800), { value: 7, unit: "d" });
+  assert.deepEqual(speedParts(315576000), { value: 10, unit: "y" });
+});
