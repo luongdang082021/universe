@@ -1,0 +1,57 @@
+---
+id: body.ganymede
+type: body
+title: Ganymede (vệ tinh)
+lang: vi
+tags:
+  - ganymede
+  - moon
+  - ganymede (moon)
+  - ganymede (vệ tinh)
+  - wikipedia
+updated: 2026-12-27
+generated: true
+kind: moon
+links:
+  - body.jupiter
+source:
+  - name: "Wikipedia (vi): Ganymede (vệ tinh)"
+    url: https://vi.wikipedia.org/wiki/Ganymede_(v%E1%BB%87_tinh)
+    retrieved: 2026-12-27
+    revision: 75875186
+license: CC BY-SA 4.0 (những người đóng góp cho Wikipedia); văn bản trích từ bài
+  viết, xem URL và phiên bản nguồn để biết ghi công và lịch sử
+---
+
+# Ganymede (vệ tinh)
+
+Ganymede (phiên âm /ˈgænɨmiːd/ GAN-ə-meed) là vệ tinh tự nhiên lớn nhất của Sao Mộc và cũng là vệ tinh lớn nhất trong hệ Mặt Trời. Thậm chí nó còn lớn hơn cả Sao Thủy, vốn đã từng được coi là một hành tinh (bán kính 2634,1 km so với 1195 km hay 2,2 lần, thể tích 7,6 × 1010 km³ so với 0,715 × 1010 km³ hay 11 lần và khối lượng 148,19 × 1021 kg so với 12,5 × 1021 kg hay 12 lần). Ganymede quay một vòng quanh Sao Mộc hết hơn 7 ngày. Tính theo khoảng cách đến Sao Mộc, Ganymede là vệ tinh đứng thứ 7 trong tất cả các vệ tinh và đứng thứ 3 trong 4 vệ tinh lớn của Sao Mộc (4 vệ tinh Galileo). Ganymede tham gia vào hiện tượng cộng hưởng quỹ đạo với Europa và Io theo tỉ lệ 1: 2: 4 (Ganymede quay 1 vòng quanh Sao Mộc trong thời gian Europa quay 2 vòng và Io quay 4 vòng). Ganymede to hơn Sao Thủy nhưng do mật độ thấp nên nó chỉ nhẹ bằng một nửa Sao Thủy.
+Vệ tinh Ganymede có thành phần chủ yếu từ đá silicate và băng đá. Ganymede được phân lớp đầy đủ thành các lớp riêng biệt với một lõi nóng chảy giàu sắt. Các nhà khoa học tin rằng giữa các lớp băng của Ganymede là một biển nước muối dày nằm sâu 200 km trong lòng vệ tinh. Bề mặt của nó có 2 kiểu địa hình chính. Vùng tối màu có vô số những hố thiên thạch, được hình thành 4 tỉ năm trước và chiếm 1/3 diện tích bề mặt vệ tinh. Phần còn lại là vùng sáng màu hơn có nhiều những rặng núi và đường rãnh hình thành muộn hơn một chút. Nguyên nhân của những vết đứt gãy địa tầng xuất hiện trên vùng sáng của Ganymede có thể là từ những hoạt động địa chất sinh ra từ nhiệt ma sát do biến dạng của Ganymede dưới lực hấp dẫn từ Sao Mộc.
+Ganymede là vệ tinh duy nhất trong hệ Mặt Trời đã phát hiện được sự xuất hiện của quyển từ. Từ quyển của Ganymede rất yếu sinh ra do những quá trình đối lưu trong phần lõi kim loại nóng chảy của nó. Từ quyển này gần như không đáng kể khi so với từ trường cực mạnh của Sao Mộc. Từ quyển của Ganymede kết nối với từ trường của Sao Mộc bằng các đường sức từ không khép kín. Người ta cũng đã phát hiện ra dấu vết của một lớp khí quyển rất mỏng trên bề mặt của Ganymede. Khí quyển này chứa O, O2 và O3. Hydro nguyên tử cũng xuất hiện mặc dù rất ít trong thành phần của khí quyển Ganymede. Chưa tìm thấy bằng chứng rõ rệt về tầng điện li tương ứng với tầng khí quyển của Ganymede.
+Nhà thiên văn học vĩ đại Galileo Galilei phát hiện ra Ganymede trong năm 1610, cùng năm với cả ba vệ tinh lớn còn lại. Một nhà thiên văn khác, Simon Marius, đã đề xuất đặt tên cho vệ tinh theo tên của nhân vật trong thần thoại Hi Lạp Ganymede. Đây là nam thần rót rượu cho Zeus và là một trong những người tình của Zeus (Jupiter theo tiếng Hi Lạp). Công cuộc khám phá các vệ tinh của Sao Mộc bắt đầu từ khi tàu thám hiểm Pioneer 10 bay qua bề mặt các vệ tinh này những năm 1970. Tiếp sau đó, tàu thám hiểm Voyager cung cấp những dữ liệu chính xác hơn về kích thước và gần đây nhất, tàu thám hiểm Galileo đã phát hiện ra từ trường của Ganymede và khả năng có biển dưới bề mặt của nó. Dự án Jupiter Icy Moons Orbiter với mục đích phóng một vệ tinh nhân tạo nên quỹ đạo của Ganymede đã bị NASA dừng lại vào năm 2005.
+
+## Phát hiện và đặt tên
+
+Ngày 11 tháng 1 năm 1610, Galileo Galilei quan sát được 3 ngôi sao ở gần Sao Mộc. Hôm sau, ông nhận thấy chúng có vẻ như đang dịch chuyển. Tiếp đó, vào ngày 13, Galile lại phát hiện thấy một ngôi sao nữa, chính là Ganymede. Tới ngày 15 tháng 1, ông rút ra kết luận những ngôi sao mới phát hiện là những thiên thể quay quanh Sao Mộc. Ông cũng đặt tên cho chúng là những Những ngôi sao của Medici và cân nhắc thêm một cái tên khác là Những ngôi sao của Cosimo theo tên của đại công tước Cosimo de’ Medici, người bảo trợ cho những nghiên cứu khoa học của ông.
+Nicolas-Claude Fabri de Peiresc, một nhà thiên văn học người Pháp đề nghị đặt tên các thành viên của gia đình Medici cho các vệ tinh, nhưng đề nghị này bị bác bỏ. Simon Marius, người được coi là đã phát hiện ra 4 vệ tinh lớn của Sao Mộc độc lập với Galile, lúc đầu muốn đặt tên cho 4 vệ tinh ấy là: Sao Thổ của Sao Mộc, Sao Mộc của Sao Mộc (tức là Ganymede), Sao Kim của Sao Mộc và Sao Thủy của Sao Mộc. Nhưng đề nghị này cũng không được chấp thuận. Sau đó, theo một đề xuất của Johannes Kepler, Marius đưa ra những cái tên khác. Các vệ tinh của Sao Mộc được đặt theo tên những người tình của Jupiter. Ganymede theo thần thoại Hi Lạp là một chàng trai trẻ, hoàng tử thành Troy, một hoàng tử đẹp nhất trong số những người phàm trần. Chàng đã bị Zeus, cũng tức là Jupiter, bắt về làm người hầu rượu trên đỉnh Olympus và làm người tình nam của ông ta.
+Thế nhưng trong nhiều thế kỉ, người ta không thích gọi tên những vệ tinh như vậy, chỉ đơn giản là Jupiter III theo cách gọi lúc ban đầu của Galileo (có nghĩa là vệ tinh thứ ba của Sao Mộc). Mãi đến giữa thế kỉ 20, cách gọi tên theo các vị thần như đề nghị ban đầu của Simon Marius mới trở nên phổ biến. Ganymede là vệ tinh lớn duy nhất của Sao Mộc được đặt tên theo một nhân vật nam giới.
+
+## Quỹ đạo
+
+Ganymede quay xung quanh Sao Mộc với khoảng cách trung bình là 1.070.400 km và là vệ tinh thứ 3 trong số 4 vệ tinh lớn của Sao Mộc. Nó quay một vòng hết 7 ngày và 3 giờ. Giống như hầu hết các vệ tinh, Ganymede luôn quay một mặt về phía Sao Mộc. Quỹ đạo của Ganymede rất tròn với độ dẹt gần bằng 0. Mặt phẳng quỹ đạo hơi nghiêng một chút so với đường xích đạo của Sao Mộc. Độ dẹt và độ nghiêng nói trên thay đổi gần như có chu kỳ (cỡ khoảng vài trăm năm) do sự nhiễu loạn hấp dẫn từ Mặt Trời và các thiên thể khác. Khoảng thay đổi của độ dẹt là cỡ 0,0009–0,0022 trong khi khoảng thay đổi góc nghiêng cỡ 0,05–0,32°. Góc nghiêng giữa trục của vệ tinh và pháp tuyến mặt phẳng quỹ đạo do đó cũng thay đổi từ 0 đến 0,33°.
+Ganymede tham gia vào một hệ quỹ đạo cộng hưởng đặc biệt với Europa, và Io: mỗi vòng quay của Ganymede tương ứng với 2 vòng quay của Europa và 4 vòng quay của Io. Thời điểm Io và Europa nằm trên cùng một bán kính vẽ từ tâm Sao Mộc, Io nằm ở cận điểm của quỹ đạo và Europa nằm tại viễn điểm. Khi Europa và Ganymede ở vị trí tương tự, Europa nằm ở cận điểm của quỹ đạo. Đặc biệt có khả năng 3 vệ tinh này nằm thẳng hàng với tâm của Sao Mộc. Hệ quỹ đạo cộng hưởng như vậy là đặc biệt và duy nhất trong hệ Mặt Trời. Nó được gọi là cộng hưởng Laplace.
+Hiệu ứng cộng hưởng Laplace hiện tại khiến cho độ dẹt quỹ đạo của Ganymede không thể đạt giá trị cao hơn. Độ dẹt hiện nay, vào khoảng 0,0013, là kết quả sót lại của một quá trình tăng độ dẹt quỹ đạo trong quá khứ. Sau đó, độ dẹt của Ganymede có thể đã giảm dần do hiện tượng hao mòn năng lượng trong lõi của Ganymede. Với độ dẹt quỹ đạo nhỏ như vậy, sự thay đổi lực hấp dẫn của Sao Mộc lên Ganymede là rất nhỏ. Sự thay đổi này không đủ để làm biến dạng Ganymede ở một mức độ tương đối, và vì thế nhiệt sinh ra do sự biến dạng của nó cũng là không đáng kể. Trong quá khứ, có thể các vệ tinh Ganymede, Europa và Io đã trải qua những thời kì mà quỹ đạo của chúng chỉ gần như cộng hưởng Laplace thôi. Điều này khiến quỹ đạo của Ganymede tương đối dẹt hơn hiện tại, cỡ khoảng 0,01 đến 0,02. Nhiệt lượng sinh ra do biến dạng của Ganymede vì thế cũng lớn hơn. Nhiệt lượng này có thể là nguyên nhân sinh ra bề mặt nhiều đường rãnh của Ganymde.
+Quá trình hình thành nên cộng hưởng Laplace của 3 vệ tinh Io, Europa và Ganymede hiện nay vẫn là một bí ẩn. Có 2 giả thuyết được đưa ra: giả thuyết thứ nhất là hệ cộng hưởng như vậy đã được hình thành ngay từ lúc ban đầu của hệ Mặt Trời. Giả thuyết thứ hai là hệ cộng hưởng được hình thành sau một quá trình thay đổi quỹ đạo sau đó. Quá trình đó có thể diễn giải như sau: Io tăng dần bán kính quỹ đạo của nó với Sao Mộc cho đến khi nó hình thành cộng hưởng 2: 1 với Europa. Sau đó quá trình này vẫn tiếp tục nhưng một phần của  mômen quay được chuyển sang cho Europa. Đến lượt Europa tăng dần bán kính quỹ đạo đến khi hình thành cộng hưởng 2: 1 với Ganymede. Cuối cùng, tốc độ dịch chuyển các điểm  giao hội của 3 vệ tinh được đồng bộ hóa và bị khóa lại trong cộng hưởng Laplace.
+
+## Đặc điểm
+
+### Kích thước và thành phần
+
+Ganymede là vệ tinh tự nhiên lớn nhất của Sao Mộc và lớn nhất trong Hệ Mặt Trời. Với đường kính của Ganymede là 5268 km, cho thấy nó bằng 0,413 lần so với đường kính Trái Đất, 0,77 lần so với Sao Hỏa, 1,02 lần so với Titan của Sao Thổ (vệ tinh lớn thứ hai trong Hệ Mặt Trời), 1,08 lần so với Sao Thủy, 1,09 lần so với Callisto, 1,45 lần so với Io và 1,51 lần so với Mặt Trăng. Khối lượng của Ganymede lớn hơn 10% khối lượng của Titan, 38% của Callisto, 66% của Io và 2 lần của Mặt Trăng.
+Mật độ trung bình của Ganymede ở vào khoảng 1,936 g/cm³. Với mật độ đó, Ganymede có thể được cấu thành từ một lượng đá và băng tương đương. Tỉ lệ băng nằm trong khoảng 46–50%, thấp hơn một chút so với tỉ lệ băng của Callisto. Ngoài ra còn có thể xuất hiện một số băng dễ bay hơi như băng amonia. Người ta vẫn chưa xác định được chính xác thành phần cấu tạo của Ganymede nhưng có lẽ đá trên Ganymede sẽ tương đối giống với các thiên thạch thường dạng L/LL. So với thiên thạch dạng H, thiên thạch dạng L/LL có ít sắt nguyên chất, nhiều oxit sắt hơn nhưng lại kém về tổng khối lượng sắt trong cấu tạo. Tỉ lệ giữa sắt và silic ở khoảng từ 1,05–1,27, trong khi ở Mặt Trời tỉ lệ này là cỡ 1,8.
+Bề mặt của Ganymede có độ phản xạ vào khoảng 43%. Có vẻ như bề mặt này được bao phủ bởi từ 50 đến 90% băng nước, lớn hơn đáng kể so với tỉ lệ băng trên Ganymede nói chung. Các quan trắc quang phổ cận hồng ngoại của Ganymde đã cho thấy sự xuất hiện của dải hấp thụ rất mạnh của băng nước tại các bước sóng 1,04, 1,25, 1,5, 2,0 và 3,0 μm. Phần bề mặt có nhiều đường rãnh sáng hơn và có nhiều băng hơn phần bề mặt mịn và tối màu. Phân tích quang phổ sử dụng tia hồng ngoại và tia cực tím với độ phân giải cao bằng tàu thám hiểm Galileo và bằng các kính thiên văn mặt đất đã chỉ ra sự tồn tại của một số chất khác trên bề mặt Ganymede: CO2, SO2, (CN)2, các sulfat và thậm chí là một số hợp chất hữu cơ. Một số muối sulfate đã được phát hiện bởi tàu Galileo như magnesi sulfate (MgSO4) hay có thể là natri sulfate (Na2SO4). Các muối này có thể bắt nguồn từ đại dương ngầm trong lòng Ganymde
+Bề mặt của Ganymde không đối xứng, bề mặt nhìn theo chiều quay (do các vệ tinh nói chung không tự quay mà chỉ quay quanh hành tinh chủ nên bề mặt này là không đổi) sáng hơn so với bề mặt hướng ngược lại. Bề mặt này có vẻ như có nhiều SO2. Europa cũng có hiện tượng tương tự nhưng Calliso thì ngược lại. Sự phân bố CO2 trên bề mặt Ganymede không thể hiện bất kì sự bất đối xứng nào mặc dù người ta không quan sát được CO2 gần các cực của vệ tinh. Hầu hết các hố thiên thạch trên Ganymede (có 1 ngoại lệ) không phát hiện thấy sự tích tụ CO2, một điểm rất khác biệt so với Callisto. Lượng CO2 trên Ganymede có thể đã bị thất thoát trong quá khứ.
+
+---
+
+Nguồn: [Wikipedia](https://vi.wikipedia.org/wiki/Ganymede_(v%E1%BB%87_tinh)), phiên bản 75875186, giấy phép CC BY-SA 4.0. Nạp tự động bởi `tools/ingest-wikipedia.mjs`; đã rút gọn, chỉ giữ các phần đầu. Không sửa tay.

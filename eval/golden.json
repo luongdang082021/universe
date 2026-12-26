@@ -74,7 +74,8 @@
     {
       "q": "how many moons does Mars have",
       "expect": [
-        "body.mars"
+        "body.mars",
+        "body.mars.about"
       ]
     },
     {
@@ -140,6 +141,106 @@
       "q": "độ nghiêng trục của Trái Đất",
       "expect": [
         "body.earth"
+      ]
+    },
+    {
+      "q": "tại sao Sao Hỏa có màu đỏ",
+      "expect": [
+        "body.mars.about"
+      ]
+    },
+    {
+      "q": "Europa ocean beneath ice shell",
+      "expect": [
+        "body.europa"
+      ]
+    },
+    {
+      "q": "mặt trăng lớn nhất của Sao Mộc",
+      "expect": [
+        "body.ganymede",
+        "body.jupiter.about"
+      ]
+    },
+    {
+      "q": "moon of Saturn with thick atmosphere",
+      "expect": [
+        "body.titan"
+      ]
+    },
+    {
+      "q": "định luật Kepler về chuyển động của hành tinh",
+      "expect": [
+        "concept.kepler-laws"
+      ]
+    },
+    {
+      "q": "what causes ocean tides",
+      "expect": [
+        "concept.tide"
+      ]
+    },
+    {
+      "q": "tàu thăm dò Voyager phóng khi nào",
+      "expect": [
+        "mission.voyager"
+      ]
+    },
+    {
+      "q": "first humans on the Moon",
+      "expect": [
+        "mission.apollo-11",
+        "body.moon.about"
+      ]
+    },
+    {
+      "q": "sao chổi Halley quay trở lại sau bao lâu",
+      "expect": [
+        "body.halley-comet"
+      ]
+    },
+    {
+      "q": "Kuiper belt objects beyond Neptune",
+      "expect": [
+        "body.kuiper-belt"
+      ]
+    },
+    {
+      "q": "tàu vũ trụ đã bay qua Sao Diêm Vương",
+      "expect": [
+        "mission.new-horizons"
+      ]
+    },
+    {
+      "q": "difference between a planet and a dwarf planet",
+      "expect": [
+        "concept.dwarf-planet",
+        "concept.planet-definition"
+      ]
+    },
+    {
+      "q": "nhật thực xảy ra khi nào",
+      "expect": [
+        "concept.solar-eclipse"
+      ]
+    },
+    {
+      "q": "Ceres in the asteroid belt",
+      "expect": [
+        "body.ceres",
+        "body.asteroid-belt"
+      ]
+    },
+    {
+      "q": "đơn vị thiên văn là gì",
+      "expect": [
+        "concept.astronomical-unit"
+      ]
+    },
+    {
+      "q": "Cassini mission to Saturn",
+      "expect": [
+        "mission.cassini-huygens"
       ]
     }
   ]

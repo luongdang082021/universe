@@ -16,7 +16,9 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 - `npm run eval` — golden-set check (`eval/golden.json`; recall@k at doc level + MRR for each available mode; exits 1 if the best mode is below `threshold`). Add cases whenever you add corpus content.
 - `npm run ingest:nasa[:offline]` — regenerates `corpus/bodies/*` and `corpus/concepts/planet-comparison.*` from NASA fact-sheet snapshots in `sources/nasa-nssdca/`. These docs have `generated: true` and are overwritten on each run; to hand-edit one, remove that flag.
 
-Not yet implemented: Wikipedia/other `ingest`, `plan`, `sync-web`, and the `web/` app. See `corpus/plans/architecture.vi.md`.
+- `node tools/ingest-wikipedia.mjs [--only slug,slug]` — pulls the topics in `sources/wikipedia/topics.json` (vi via interlanguage links; CC BY-SA, revision recorded; needs network, ~15 min because of rate limits, so use `--only` for single topics).
+
+Not yet implemented: `plan`, `sync-web`, and the `web/` app. See `corpus/plans/architecture.vi.md`.
 
 ## Architecture rules
 

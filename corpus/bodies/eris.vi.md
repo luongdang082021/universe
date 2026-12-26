@@ -1,0 +1,58 @@
+---
+id: body.eris
+type: body
+title: Eris (hành tinh lùn)
+lang: vi
+tags:
+  - eris
+  - dwarf-planet
+  - eris (dwarf planet)
+  - eris (hành tinh lùn)
+  - wikipedia
+updated: 2026-12-27
+generated: true
+kind: dwarf-planet
+source:
+  - name: "Wikipedia (vi): Eris (hành tinh lùn)"
+    url: https://vi.wikipedia.org/wiki/Eris_(h%C3%A0nh_tinh_l%C3%B9n)
+    retrieved: 2026-12-27
+    revision: 75872075
+license: CC BY-SA 4.0 (những người đóng góp cho Wikipedia); văn bản trích từ bài
+  viết, xem URL và phiên bản nguồn để biết ghi công và lịch sử
+---
+
+# Eris (hành tinh lùn)
+
+136199 Eris (trước đây được gọi là 2003 UB313, biểu tượng: ) là hành tinh lùn lớn nhất trong Thái Dương hệ và là thiên thể thứ 11 quay quanh Mặt Trời (tính theo khoảng cách, không kể vành đai Kuiper và các vệ tinh tự nhiên). Đầu tiên, Eris được nhận diện là thiên thể ngoài Hải Vương tinh (TNO) mà các nhà thiên văn California tại đài thiên văn trên đỉnh Palomar miêu tả là "lớn hơn rõ rệt" so với Sao Diêm Vương Thiên thể này được các nhà thiên văn học phát hiện, NASA và một số phương tiện thông tin đại chúng coi là hành tinh thứ mười, nhưng vẫn chưa rõ ràng là nó sẽ được chấp nhận rộng rãi như là một hành tinh mới hay không. Nó có ít nhất một vệ tinh, điều này sẽ cho phép các nhà điều tra đo đạc khối lượng của hệ thống này.
+Tên gọi ban đầu của thiên thể là 2003 UB313, nhưng các nhà phát hiện ra nó đã đề nghị tên có thể cho nó tới Hiệp hội thiên văn quốc tế (IAU), là cơ quan xem xét các quy ước đặt tên thiên văn. Tuyên bố cho rằng 2003 UB313 được đặt tên là 'Xena' hay 'Lila' là không chính xác; cả hai tên gọi này đã được các nhà phát hiện sử dụng một cách thân mật nhưng chẳng có tên nào trong chúng đã được đệ trình tới IAU. Quy tắc để đặt tên cho 2003 UB313 hiện nay bị trì hoãn phụ thuộc vào các quyết định có nên phổ biến định nghĩa thuật ngữ 'hành tinh' một cách hình thức hay không và địa vị của thiên thể này theo định nghĩa như thế nào.
+Tên gọi Eris được đặt theo tên của vị thần Eris trong thần thoại Hy Lạp, người đã gây ra cuộc chiến thành Troia.
+Các quan sát gần đây (2011) bởi đài quan sát La Silla ở ESO nhờ sự che khuất của Eris khi nó che qua một ngôi sao cho ước tính đường kính của nó bằng 2326 km với sai số 12 km. Các quan sát đầu tiên cho thấy mêtan đóng băng có trên bề mặt thiên thể này. Điều này cho thấy Eris giống với Diêm Vương Tinh hơn là các hành tinh nhỏ khác đã phát hiện ra trước đây ở rìa ngoài của hệ Mặt Trời.
+Các quan sát tiếp theo vào tháng 10 năm 2005 phát hiện ra là thiên thể này có vệ tinh, S/2005 (2003 UB313) 1 (có tên thân mật là "Gabrielle"), sau này được đặt tên là Dysnomia - con gái của nữ thần Eris. Các nhà khoa học có kế hoạch sử dụng thông tin này để xác định khối lượng của Eris.
+
+## Phát hiện
+
+Eris được phát hiện bởi một nhóm bao gồm Michael Brown, Chad Trujillo và David Rabinowitz vào ngày 5 tháng 1 năm 2005 từ bức ảnh chụp ngày 21 tháng 10 năm 2003 và phát hiện này đã được thông báo vào ngày 29 tháng 7 năm 2005, cùng một ngày với 2 TNO lớn khác, Haumea và Makemake. Đội tìm kiếm đã quét một cách có hệ thống trong nhiều năm để tìm kiếm các thiên thể nằm ở phía ngoài của hệ Mặt Trời, và trước đây đã từng tham gia vào việc tìm kiếm một số thiên thể lớn khác ngoài Hải Vương Tinh, bao gồm 50000 Quaoar, 90482 Orcus và 90377 Sedna.
+Các quan sát định kỳ được đội thực hiện vào ngày 21 tháng 10 năm 2003 với việc sử dụng kính thiên văn phản xạ 48 inch Samuel Oschin ở trạm thiên văn đỉnh Palomar, California, nhưng thiên thể chụp được trong các ảnh đã không được phát hiện ra vào thời điểm đó do chuyển động rất chậm của nó trên bầu trời: phần mềm tìm kiếm ảnh tự động của đội đã loại bỏ tất cả các thiên thể chuyển động chậm hơn 1,5 giây góc trên giờ để giảm số lượng các dương tính giả đã trả lại. Tuy nhiên, khi 90377 Sedna được phát hiện thì nó di chuyển với tốc độ 1,75 giây góc trên giờ và theo ý tưởng ấy đội quyết định phân tích lại các dữ liệu cũ của mình với giới hạn thấp hơn của chuyển động góc, phân loại thông qua các dương tính giả bằng mắt. Tháng 1 năm 2005, việc tái phân tích này cho thấy chuyển động rất chậm của Eris so với các ngôi sao.
+Các quan sát tiếp theo đã được thực hiện để xác định sơ bộ quỹ đạo của nó, điều này cho phép ước tính khoảng cách và kích thước của nó. Đội có kế hoạch tạm thời chưa công bố phát hiện của mình cho đến khi các quan sát kế tiếp được thực hiện để có thể xác định chính xác hơn kích thước và khối lượng của thiên thể này, nhưng đã phải thay đổi ý định khi phát kiến của một thiên thể khác mà họ đã theo vết (Haumea) đã được một nhóm khác ở Tây Ban Nha công bố. Nhóm của Brown sau đó lên án nhóm Tây Ban Nha về hành vi nghiêm trọng trong nguyên tắc xử thế có liên quan đến việc phát hiện ra Haumea và yêu cầu họ cần phải rút khỏi việc nhận phát hiện đó là của mình (xem Haumea hay các bài báo của Michael E. Brown để có thêm chi tiết).
+
+## Phân loại
+
+Eris được phân loại như là  SDO, một thiên thể thuộc TNO mà người ta tin rằng đã "bị rải" từ vành đai Kuiper vào không gian xa hơn và có quỹ đạo bất thường do các tương tác hấp dẫn với Hải Vương Tinh khi hệ Mặt Trời hình thành. Mặc dù độ nghiêng quỹ đạo lớn của nó là bất thường trong số các SDO hiện nay đã biết, các mô hình lý thuyết cho rằng các thiên thể mà nguyên thủy nằm gần góc bên trong của vành đai Kuiper bị ném vào các quỹ đạo có độ nghiêng cao hơn so với các thiên thể ở phía ngoài vành đai. Các thiên thể bên trong vành đai nói chung là nặng hơn so với các thiên thể ở mé ngoài, và vì thế các nhà thiên văn dự tính là có thể phát hiện ra nhiều thiên thể lớn giống như Eris trong các quỹ đạo có độ nghiêng lớn.
+Do Eris xuất hiện dường như còn lớn hơn cả Diêm Vương Tinh, nó có thể được coi là hành tinh thứ mười của hệ Mặt Trời, và nó đã được NASA và các phương tiện thông tin đại chúng miêu tả như thế trong các thông tin về việc phát hiện ra nó. Tuy nhiên, nó vẫn chưa được gọi chính thức là như thế, do ngay cả địa vị của Diêm Vương Tinh như là một hành tinh cũng là chủ thể của các tranh cãi. Một số nhà thiên văn tin rằng có một lượng lớn các TNO chưa phát hiện ra cũng to lớn hơn cả Diêm Vương Tinh. Phân loại tất cả chúng như là hành tinh được coi là điều gây khó khăn.
+IAU đang xem xét lại định nghĩa của thuật ngữ 'hành tinh' vì sự trông đợi ngày càng tăng là một thiên thể nào đó còn to hơn Diêm Vương Tinh sẽ được tìm ra. IAU dự kiến sẽ nhanh chóng công bố định nghĩa trong thời gian sớm nhất, nhưng hiện nay điều này còn chưa chắc chắn. Cho đến khi định nghĩa này được đưa ra thì IAU vẫn tiếp tục coi mọi thiên thể được phát hiện ở khoảng cách xa hơn 40 AU như là một phần của quần thể ngoài Hải Vương Tinh nói chung (xem ở đây) Lưu trữ ngày 17 tháng 1 năm 2006 tại Wayback Machine.
+Chủ nhiệm của nhóm công tác của IAU trong việc xác định thuật ngữ hành tinh đã cam kết là Diêm Vương Tinh vẫn giữ sự phân loại hiện nay của nó do các lý do lịch sử, và không có gì khác nữa được gọi là hành tinh Lưu trữ ngày 10 tháng 9 năm 2005 tại Wayback Machine. Quan điểm này cũng được ít nhất là một thành viên khác của nhóm chia sẻ Lưu trữ ngày 7 tháng 6 năm 2006 tại Wayback Machine
+
+## Tên gọi
+
+Thiên thể ban đầu có tên gọi sơ bộ là 2003 UB313, đã được đảm bảo một cách tự động theo các quy tắc đặt tên của IAU cho các hành tinh nhỏ. Bước tiếp theo trong việc xác định thiên thể này sẽ là việc kiểm tra bên ngoài về quỹ đạo của nó và đặt cho nó một cái tên vĩnh cửu. 2003 UB313 cũng được xem xét như các tiểu hành tinh khác, những người phát hiện ra nó sẽ có đặc quyền đưa ra tên gọi trong vòng 10 năm kể từ khi đánh số vĩnh cửu cho nó, tuân theo sự phê chuẩn của Ủy ban danh pháp cho các thiên thể nhỏ Lưu trữ ngày 3 tháng 8 năm 2006 tại Wayback Machine của IAU Phần III. Theo các quy tắc của IAU, các TNO càn phải đặt tên theo tên vị thần sáng tạo, với ngoại lệ duy nhất cho các thiên thể giống như Diêm Vương Tinh, được đặt tên theo tên của các vị thần âm phủ.
+Khả năng phân loại thiên thể này như là một hành tinh chính, tuy thế, có thể được thúc đẩy tốt bởi sự chậm trễ trong việc tiến hành các bước, thời gian và các thủ tục chấp nhận giống như các thứ đã áp dụng cho các sao chổi và các tiểu hành tinh. IAU đã ra một thông báo ngắn liên quan tới tên gọi cho 2003 UB313, chỉ ra rằng thiên thể này sẽ không được đặt tên cho đến khi người ta quyết định nó có phải là hành tinh hay không.[1] Lưu trữ ngày 17 tháng 1 năm 2006 tại Wayback Machine
+Các nhà phát hiện đã đệ trình tên gọi của họ cho 2003 UB313, mà theo quy tắc của IAU nó không thể phơi bày một cách công khai. Đội của Brown đã vi phạm quy tắc này trong năm 2003 khi họ thông báo tên gọi "Sedna" cho một tiểu hành tinh trước khi nó được chính thức chấp nhận, đã dấy lên sự chỉ trích trong cộng đồng thiên văn; IAU sau đó đã nới lỏng các quy tắc và cho phép trình tự xúc tiến đối với các phát hiện chính yếu mới [2]. Trang Web URL sử dụng tên gọi "Hành tinh Lila" (lấy theo tên của cô con gái mới sinh của Michael Brown, Lilah), và đội các nhà thiên văn này cũng đã gọi một cách hình thức thiên thể này là Xena, lấy theo tên của phim truyền hình Xena: Nữ chúa chiến tranh, nhưng chẳng có tên gọi nào trong số này đã được đệ trình tới IAU.
+Hai ngày sau khi thông báo về phát hiện, Brown đã thảo luận các ý tưởng của nhóm ông về tên gọi cho thiên thể trên website riêng:
+
+"Nếu thiên thể nằm trong các quy tắc cho các thiên thể vành đai Kuiper khác, thì nó cần phải được đặt tên theo một nhân vật nào đó trong thần thoại sáng tạo. Chúng tôi đã quyết định cố gắng tuân theo quy tắc này. [...] Một trong những tên gọi cụ thể phù hợp nhất có thể là Persephone. Trong thần thoại Hy Lạp Persephone là người vợ (do bắt cóc) của Hades (Thần Pluto (Diêm Vương) theo thần thoại La Mã) mỗi năm sáu tháng ở dưới âm phủ. Tiếng khóc của mẹ nàng là Demeter sinh ra cái chết của mùa đông. Hành tinh mới nằm trên quỹ đạo mà có thể miêu tả tương tự; một nửa thời gian ở gần Pluto và một nửa thời gian thì ở xa. Đáng buồn là tên gọi Persephone đã được sử dụng năm 1895 như là tên gọi của tiểu hành tinh đã biết thứ 399. Truyện tương tự có thể kể gần như với bất kỳ thần Hy Lạp hay La Mã nào [...] Thật may là thế giới có nhiều tín ngưỡng huyền thoại và tinh thần. Trong quá khứ chúng ta đã đặt tên các thiên thể vành đai Kuiper theo tên thổ dân Mỹ, Inuit và các [tiểu] thần La Mã. Tên gọi mới mà chúng tôi đề nghị được đưa ra theo một tín ngưỡng khác." [3]
+Ông cũng bổ sung thêm rằng IAU đã không vô tư khi đề cập đến thiên thể này và thậm chí ủy ban cần phải chịu trách nhiệm như thế nào trước việc phê chuẩn tên gọi của nó. Ủy ban theo dõi các hành tinh chính đã đề nghị là nếu thiên thể này được phân loại như là một hành tinh chính, việc đặt tên phải tuân theo truyền thống Hy Lạp-La Mã cho các hành tinh. Brown đã chỉ ra trong bài báo gần đây [4] rằng ông có thể đề nghị tên gọi Persephone nếu truyền thống này được duy trì, mặc dù một thực tế là tên gọi này đã được trao cho tiểu hành tinh thứ 399 đã biết.
+Cho đến ngày 6 tháng 9 năm 2006, đội khám phá đã đề xuất tên gọi Eris. Bảy ngày sau đó, tên gọi này được IAU chính thức chấp nhận. Brown quy định rằng, vì thiên thể này được xem là một hành tinh xuất hiện lâu dài, nên nó xứng đáng đặt tên theo các vị thần trong thần thoại Hy Lạp hoặc La Mã, giống như việc đặt tên này cho các hành tinh khác. Tên gọi Eris là tên của một vị thần bất hòa và xung đột trong thần thoại Hy Lạp. Thiên thể mới, giống như bản chất của tên gọi, cũng đem đến sự "bất hòa" cho các nhà thiên văn học, khiến IAU phải tranh cãi về việc định nghĩa lại hành tinh.
+
+---
+
+Nguồn: [Wikipedia](https://vi.wikipedia.org/wiki/Eris_(h%C3%A0nh_tinh_l%C3%B9n)), phiên bản 75872075, giấy phép CC BY-SA 4.0. Nạp tự động bởi `tools/ingest-wikipedia.mjs`; đã rút gọn, chỉ giữ các phần đầu. Không sửa tay.

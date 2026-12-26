@@ -6,7 +6,7 @@ lang: vi
 tags: [phase]
 phase: 1
 updated: 2026-12-27
-status: active
+status: done
 links: [plan.roadmap]
 ---
 
@@ -16,4 +16,4 @@ Công cụ `ingest`, `build`, `query`, `eval`, `plan`, `sync-web`. Dữ liệu b
 
 Cổng: `eval` đạt ngưỡng recall@k đã đặt và `validate` sạch.
 
-Tiến độ: xong `build`, `query`, `eval`, embedding + hybrid search (`adr.0004-vector-search`), và `ingest-nasa` cho Mặt Trời, 8 hành tinh, Mặt Trăng, Sao Diêm Vương (song ngữ) cùng bảng so sánh hành tinh. Còn lại: mặt trăng khác, hành tinh lùn khác, tiểu hành tinh, sao chổi, khái niệm, sứ mệnh (nguồn Wikipedia/NASA SSE), và mở rộng golden set để chỉnh RRF.
+Kết quả: corpus 156 tài liệu song ngữ vi/en (1.010 chunk): số liệu NASA cho Mặt Trời, 8 hành tinh, Mặt Trăng, Sao Diêm Vương; bản mô tả Wikipedia cho các thiên thể đó và thêm mặt trăng, hành tinh lùn, tiểu hành tinh, sao chổi, vùng (vành đai, Kuiper, Oort), 17 khái niệm, 12 sứ mệnh. Công cụ: `validate`, `build[:embed]`, `query`, `eval`, `ingest-nasa`, `ingest-wikipedia`. Eval (38 câu, recall@3): BM25 0,92, vector 0,97, hybrid 0,95 (qua ngưỡng 0,9). Chưa làm: tool `plan`, `sync-web` (chuyển sang Phase 2), tinh chỉnh trọng số RRF (cần golden set lớn hơn), thêm sao chổi/tiểu hành tinh khác.
