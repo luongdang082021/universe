@@ -6,7 +6,7 @@ lang: vi
 tags: [roadmap, phases]
 updated: 2026-12-27
 status: active
-links: [plan.phase-0, plan.phase-1, plan.phase-2, plan.phase-3, plan.phase-4, plan.phase-5, plan.phase-6, plan.architecture, adr.0005-web-stack]
+links: [plan.phase-0, plan.phase-1, plan.phase-2, plan.phase-3, plan.phase-4, plan.phase-5, plan.phase-6, plan.phase-7, plan.phase-8, plan.phase-9, plan.phase-10, plan.phase-11, plan.architecture, adr.0005-web-stack]
 ---
 
 # Lộ trình tổng thể
@@ -24,3 +24,10 @@ Mỗi phase là một tài liệu `plan.phase-N` trong thư mục `corpus/plans/
 | 4 | Chi tiết hình ảnh | Đạt ngân sách hiệu năng |
 | 5 | Tích hợp RAG vào UI | Hỏi đáp có trích dẫn nguồn |
 | 6 | Hoàn thiện và deploy | CI xanh, deploy GitHub Pages |
+| 7 | Hệ vệ tinh (mặt trăng) | Vị trí khớp Horizons, mọi mặt trăng chính chọn được |
+| 8 | Tiểu hành tinh, sao chổi, vành đai | Có nguồn, ghi rõ mẫu hay đầy đủ, đạt ngân sách khung hình |
+| 9 | Bề mặt và khí quyển | Mỗi hiệu ứng có nguồn hoặc nhãn minh họa |
+| 10 | Sự kiện theo mốc thời gian | Sự kiện tính được khớp tham chiếu, sự kiện lịch sử có nguồn |
+| 11 | Độ chính xác mở rộng | Sai số theo giai đoạn được ghi và kiểm |
+
+Phase 0-6 là khung phát triển đầu (đã xong). Phase 7-11 là giai đoạn chi tiết; thứ tự có thể đổi, riêng Phase 10 phụ thuộc Phase 7 (nhật/nguyệt thực) và nên sau Phase 11 nếu cần sự kiện xa.
