@@ -6,7 +6,7 @@ lang: vi
 tags: [architecture, rag, static-site]
 updated: 2026-12-27
 status: active
-links: [adr.0001-corpus-single-source, adr.0002-rag-runtime, adr.0003-stack]
+links: [adr.0001-corpus-single-source, adr.0002-rag-runtime, adr.0003-stack, adr.0004-vector-search]
 ---
 
 # Kiến trúc tổng thể
@@ -29,4 +29,4 @@ links: [adr.0001-corpus-single-source, adr.0002-rag-runtime, adr.0003-stack]
 
 `ingest` (lấy dữ liệu nguồn), `validate`, `build`, `query`, `eval` (golden set, recall@k), `plan` (thêm/cập nhật tài liệu kế hoạch đúng schema), `sync-web` (xuất `bodies.json` cho web).
 
-Trạng thái hiện tại: đã có `validate`, `build` (chunk + BM25), `query`, `eval`. Chưa có `ingest`, embedding/hybrid, `plan`, `sync-web`.
+Trạng thái hiện tại: đã có `validate`, `build` (chunk + BM25 + vector), `query`, `eval`, `ingest-nasa`. Chưa có ingest Wikipedia, `plan`, `sync-web`. Quyết định về vector DB: xem `adr.0004-vector-search`.

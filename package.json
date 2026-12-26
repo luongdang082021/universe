@@ -6,11 +6,17 @@
   "scripts": {
     "validate": "node tools/validate.mjs",
     "build": "node tools/build.mjs",
+    "build:embed": "node tools/build.mjs --embed",
     "query": "node tools/query.mjs",
-    "eval": "node tools/eval.mjs"
+    "eval": "node tools/eval.mjs",
+    "ingest:nasa": "node tools/ingest-nasa.mjs",
+    "ingest:nasa:offline": "node tools/ingest-nasa.mjs --offline"
   },
   "dependencies": {
     "ajv": "^8.17.1",
     "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2"
   }
 }

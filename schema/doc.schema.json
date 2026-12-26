@@ -31,6 +31,8 @@
     "license": { "type": "string" },
     "status": { "enum": ["draft", "active", "done", "superseded"] },
     "phase": { "type": "integer", "minimum": 0 },
+    "generated": { "type": "boolean" },
+    "kind": { "enum": ["star", "planet", "moon", "dwarf-planet"] },
     "data": { "type": "object" }
   },
   "allOf": [

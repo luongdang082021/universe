@@ -2,15 +2,145 @@
   "k": 3,
   "threshold": 0.9,
   "cases": [
-    { "q": "RAG chạy ở đâu, có dùng LLM không?", "expect": ["adr.0002-rag-runtime"] },
-    { "q": "tại sao corpus là nguồn sự thật duy nhất", "expect": ["adr.0001-corpus-single-source"] },
-    { "q": "deploy ở đâu, hosting nào", "expect": ["adr.0003-stack", "plan.phase-6"] },
-    { "q": "phương châm thiết kế về tỷ lệ scale", "expect": ["design.principles"] },
-    { "q": "cổng qua phase 3 vật lý Horizons", "expect": ["plan.phase-3"] },
-    { "q": "Vite Three.js khung web", "expect": ["plan.phase-2", "adr.0003-stack"] },
-    { "q": "bộ công cụ ingest build query eval", "expect": ["plan.architecture", "plan.phase-1"] },
-    { "q": "lộ trình các phase tổng thể", "expect": ["plan.roadmap"] },
-    { "q": "texture vành sao Thổ bloom", "expect": ["plan.phase-4"] },
-    { "q": "hỏi đáp trích dẫn nguồn trong giao diện", "expect": ["plan.phase-5"] }
+    {
+      "q": "RAG chạy ở đâu, có dùng LLM không?",
+      "expect": [
+        "adr.0002-rag-runtime"
+      ]
+    },
+    {
+      "q": "tại sao corpus là nguồn sự thật duy nhất",
+      "expect": [
+        "adr.0001-corpus-single-source"
+      ]
+    },
+    {
+      "q": "deploy ở đâu, hosting nào",
+      "expect": [
+        "adr.0003-stack",
+        "plan.phase-6"
+      ]
+    },
+    {
+      "q": "phương châm thiết kế về tỷ lệ scale",
+      "expect": [
+        "design.principles"
+      ]
+    },
+    {
+      "q": "cổng qua phase 3 vật lý Horizons",
+      "expect": [
+        "plan.phase-3"
+      ]
+    },
+    {
+      "q": "Vite Three.js khung web",
+      "expect": [
+        "plan.phase-2",
+        "adr.0003-stack"
+      ]
+    },
+    {
+      "q": "bộ công cụ ingest build query eval",
+      "expect": [
+        "plan.architecture",
+        "plan.phase-1"
+      ]
+    },
+    {
+      "q": "lộ trình các phase tổng thể",
+      "expect": [
+        "plan.roadmap"
+      ]
+    },
+    {
+      "q": "texture vành sao Thổ bloom",
+      "expect": [
+        "plan.phase-4"
+      ]
+    },
+    {
+      "q": "hỏi đáp trích dẫn nguồn trong giao diện",
+      "expect": [
+        "plan.phase-5"
+      ]
+    },
+    {
+      "q": "Sao Hỏa có bao nhiêu mặt trăng",
+      "expect": [
+        "body.mars"
+      ]
+    },
+    {
+      "q": "how many moons does Mars have",
+      "expect": [
+        "body.mars"
+      ]
+    },
+    {
+      "q": "hành tinh nào quay ngược chiều",
+      "expect": [
+        "body.venus",
+        "body.uranus",
+        "body.pluto",
+        "concept.planet-comparison"
+      ]
+    },
+    {
+      "q": "chu kỳ quỹ đạo của Sao Hải Vương",
+      "expect": [
+        "body.neptune"
+      ]
+    },
+    {
+      "q": "nhiệt độ bề mặt Sao Kim",
+      "expect": [
+        "body.venus"
+      ]
+    },
+    {
+      "q": "Jupiter escape velocity",
+      "expect": [
+        "body.jupiter"
+      ]
+    },
+    {
+      "q": "Saturn rotation period hours",
+      "expect": [
+        "body.saturn"
+      ]
+    },
+    {
+      "q": "độ sáng và kiểu phổ của Mặt Trời",
+      "expect": [
+        "body.sun"
+      ]
+    },
+    {
+      "q": "khoảng cách từ Mặt Trăng tới Trái Đất",
+      "expect": [
+        "body.moon",
+        "body.earth"
+      ]
+    },
+    {
+      "q": "which planet has the largest diameter",
+      "expect": [
+        "body.jupiter",
+        "concept.planet-comparison"
+      ]
+    },
+    {
+      "q": "hành tinh lùn Pluto",
+      "expect": [
+        "body.pluto"
+      ]
+    },
+    {
+      "q": "độ nghiêng trục của Trái Đất",
+      "expect": [
+        "body.earth"
+      ]
+    }
   ]
 }

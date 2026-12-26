@@ -16,4 +16,4 @@ Công cụ `ingest`, `build`, `query`, `eval`, `plan`, `sync-web`. Dữ liệu b
 
 Cổng: `eval` đạt ngưỡng recall@k đã đặt và `validate` sạch.
 
-Tiến độ: bước 1 xong (`build`, `query`, `eval` + golden set trên tài liệu kế hoạch). Golden set hiện chỉ kiểm tài liệu kế hoạch nên recall 1.00 chưa có nhiều ý nghĩa; cần thêm case khi có dữ liệu thiên thể. Tiếp theo: tài liệu `body` cho Mặt Trời và 8 hành tinh, rồi `ingest`, rồi embedding/hybrid search.
+Tiến độ: xong `build`, `query`, `eval`, embedding + hybrid search (`adr.0004-vector-search`), và `ingest-nasa` cho Mặt Trời, 8 hành tinh, Mặt Trăng, Sao Diêm Vương (song ngữ) cùng bảng so sánh hành tinh. Còn lại: mặt trăng khác, hành tinh lùn khác, tiểu hành tinh, sao chổi, khái niệm, sứ mệnh (nguồn Wikipedia/NASA SSE), và mở rộng golden set để chỉnh RRF.
