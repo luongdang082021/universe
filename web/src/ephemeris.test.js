@@ -73,3 +73,27 @@ test("belt sample: every asteroid stays between its perihelion and aphelion", ()
   });
   assert.equal(sample.rows.length, 1500);
 });
+
+test("Kepler solver converges for any mean anomaly, including e near 1", () => {
+  for (const e of [0, 0.2, 0.7, 0.9, 0.968, 0.99]) {
+    for (let k = 0; k <= 720; k++) {
+      const M = (k / 720) * 4 * Math.PI - 2 * Math.PI;
+      const E = solveKepler(M, e);
+      const Mw = ((M + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
+      assert.ok(Math.abs(E - e * Math.sin(E) - Mw) < 1e-10, `e=${e} M=${M}`);
+    }
+  }
+});
+
+test("Halley moves continuously: one-second steps are tiny at any date (regression: Newton diverged)", () => {
+  const o = halleyElems;
+  for (const jd0 of [2446000, 2455000, 2461371, 2466000, 2470000]) {
+    let prev = null, max = 0;
+    for (let i = 0; i < 2000; i++) {
+      const p = osculatingPosition(o, jd0 + i / 86400);
+      if (prev) max = Math.max(max, Math.hypot(p[0] - prev[0], p[1] - prev[1], p[2] - prev[2]));
+      prev = p;
+    }
+    assert.ok(max < 1e-6, `jd ${jd0}: max 1-s step ${max} au`); // < ~150 km per second
+  }
+});

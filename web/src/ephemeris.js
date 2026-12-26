@@ -15,11 +15,17 @@ export function inValidRange(jd) { return jd >= VALID_FROM_JD && jd <= VALID_TO_
 // Solve Kepler's equation E - e sin E = M (M in radians) by Newton iteration.
 export function solveKepler(M, e) {
   M = ((M + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
-  let E = e < 0.8 ? M : Math.PI;
-  for (let i = 0; i < 30; i++) {
-    const d = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-    E -= d;
-    if (Math.abs(d) < 1e-13) break;
+  // f(E) = E - e sin E - M is increasing on [-pi, pi] and changes sign there, so keep a bracket and
+  // fall back to bisection whenever a Newton step leaves it (plain Newton diverges for e near 1, e.g. Halley 0.968).
+  let lo = -Math.PI, hi = Math.PI;
+  let E = e < 0.8 ? M : Math.sign(M || 1) * Math.PI;
+  for (let i = 0; i < 100; i++) {
+    const f = E - e * Math.sin(E) - M;
+    if (f > 0) hi = E; else lo = E;
+    let next = E - f / (1 - e * Math.cos(E));
+    if (!(next > lo && next < hi)) next = (lo + hi) / 2;
+    if (Math.abs(next - E) < 1e-14) { E = next; break; }
+    E = next;
   }
   return E;
 }
