@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 102
   diameter_km: 49528
@@ -39,6 +43,25 @@ data:
   moons: 16
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 30.06992276
+      - 0.00026291
+    e:
+      - 0.00859048
+      - 0.00005105
+    I:
+      - 1.77004347
+      - 0.00035372
+    L:
+      - -55.12002969
+      - 218.45945325
+    long_peri:
+      - 44.96476227
+      - -0.32241464
+    long_node:
+      - 131.78422574
+      - -0.00508664
 ---
 
 # Sao Hải Vương
@@ -67,6 +90,17 @@ Sao Hải Vương (Neptune) là hành tinh trong Hệ Mặt Trời. Các số li
 - Số mặt trăng: 16
 - Có hệ vành: Có
 - Có từ trường toàn cầu: Có
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000.
+
+- a (bán kính quỹ đạo lớn): 30.06992276 au (tốc độ 0.00026291 au/thế kỷ)
+- e (độ lệch tâm): 0.00859048 (tốc độ 0.00005105/thế kỷ)
+- I (độ nghiêng quỹ đạo): 1.77004347 ° (tốc độ 0.00035372 °/thế kỷ)
+- L (kinh độ trung bình): -55.12002969 ° (tốc độ 218.45945325 °/thế kỷ)
+- ϖ (kinh độ cận điểm): 44.96476227 ° (tốc độ -0.32241464 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 131.78422574 ° (tốc độ -0.00508664 °/thế kỷ)
 
 ## Ghi chú nguồn
 

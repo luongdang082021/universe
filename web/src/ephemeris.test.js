@@ -1,0 +1,48 @@
+// Accuracy gate (Phase 3): our Kepler model vs JPL Horizons reference vectors, offline.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { heliocentricPosition, solveKepler, inValidRange, moonPosition } from "./ephemeris.js";
+
+const load = (p) => JSON.parse(readFileSync(new URL(`../../sources/${p}`, import.meta.url), "utf8"));
+const elems = load("jpl-ssd/elements.json");
+const ref = load("jpl-horizons/reference-vectors.json");
+const norm = (v) => Math.hypot(...v);
+const ARCSEC = Math.PI / 180 / 3600;
+const lon = (v) => Math.atan2(v[1], v[0]);
+const angDiff = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)));
+
+test("Kepler solver satisfies E - e sin E = M", () => {
+  for (const e of [0, 0.0167, 0.2056, 0.6, 0.95])
+    for (const M of [-3, -1, 0, 0.5, 2, 3.1]) {
+      const E = solveKepler(M, e);
+      assert.ok(Math.abs(E - e * Math.sin(E) - M) < 1e-10, `e=${e} M=${M}`);
+    }
+});
+
+// Gate: longitude error <= max(2 x JPL nominal, 100") and radial error < 0.5%.
+// Measured errors (see design.ephemeris-accuracy) are below JPL's nominal values for the inner planets
+// and Jupiter, about equal for Saturn (611" vs 600"), and above them for Uranus (77") and Neptune (45"),
+// still far below anything visible in the simulation.
+for (const [slug, rows] of Object.entries(ref.planets)) {
+  test(`${slug}: position agrees with Horizons within tolerance`, () => {
+    const tol = Math.max(2 * elems.nominal_longitude_error_arcsec[slug], 100) * ARCSEC;
+    for (const r of rows) {
+      const date = ref.epochs.find((e) => Math.abs(e.jd - r.jd) < 1e-3).date;
+      assert.ok(inValidRange(r.jd), `epoch ${date} outside table validity`);
+      const p = heliocentricPosition(elems.planets[slug], r.jd);
+      const dLon = angDiff(lon(p), lon(r.xyz_au));
+      const dRad = Math.abs(norm(p) - norm(r.xyz_au)) / norm(r.xyz_au);
+      assert.ok(dLon <= tol, `${slug} ${date}: longitude error ${(dLon / ARCSEC).toFixed(1)}" > ${(tol / ARCSEC).toFixed(0)}"`);
+      assert.ok(dRad < 0.005, `${slug} ${date}: radial error ${(dRad * 100).toFixed(3)}%`);
+    }
+  });
+}
+
+test("Moon stays within its apsides", () => {
+  const m = { a_au: 0.384e6 / 149597870.7, e: 0.055, incDeg: 5.1, periodDays: 27.3 };
+  for (let d = 0; d < 60; d += 3) {
+    const r = norm(moonPosition(m, 2451545 + d));
+    assert.ok(r >= m.a_au * (1 - m.e) * 0.999 && r <= m.a_au * (1 + m.e) * 1.001);
+  }
+});

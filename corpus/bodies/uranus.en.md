@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 86.8
   diameter_km: 51118
@@ -39,6 +43,25 @@ data:
   moons: 28
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 19.18916464
+      - -0.00196176
+    e:
+      - 0.04725744
+      - -0.00004397
+    I:
+      - 0.77263783
+      - -0.00242939
+    L:
+      - 313.23810451
+      - 428.48202785
+    long_peri:
+      - 170.9542763
+      - 0.40805281
+    long_node:
+      - 74.01692503
+      - 0.04240589
 ---
 
 # Uranus
@@ -67,6 +90,17 @@ Uranus is a planet in the Solar System. Figures below are from the NASA Planetar
 - Number of moons: 28
 - Has ring system: Yes
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 19.18916464 au (rate -0.00196176 au/century)
+- e (eccentricity): 0.04725744 (rate -0.00004397/century)
+- I (inclination): 0.77263783 ° (rate -0.00242939 °/century)
+- L (mean longitude): 313.23810451 ° (rate 428.48202785 °/century)
+- ϖ (longitude of perihelion): 170.9542763 ° (rate 0.40805281 °/century)
+- Ω (longitude of ascending node): 74.01692503 ° (rate 0.04240589 °/century)
 
 ## Source notes
 

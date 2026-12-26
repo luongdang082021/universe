@@ -5,12 +5,16 @@ title: Tỷ lệ và chuyển động trong mô phỏng
 lang: vi
 tags: [design, scale, orbit, simulation]
 updated: 2026-12-27
-links: [design.principles, plan.phase-2, plan.phase-3]
+links: [design.principles, plan.phase-2, plan.phase-3, adr.0006-ephemeris, design.ephemeris-accuracy]
 ---
 
 # Tỷ lệ và chuyển động
 
-## Tỷ lệ nén (Phase 2)
+## Hai chế độ tỷ lệ (Phase 2 và 3)
+
+Người dùng chuyển qua lại bằng nút trên thanh tiêu đề; dòng chú thích luôn nêu chế độ đang dùng. Chế độ tỷ lệ thật (Phase 3): 1 au = 100 đơn vị cảnh, bán kính thiên thể đúng tỷ lệ, hành tinh gần như không thấy nên có chấm đánh dấu cỡ cố định trên màn hình và có thể bấm vào chấm để chọn. Vị trí và quỹ đạo elip ở cả hai chế độ lấy từ `ephemeris.js` (xem `adr.0006-ephemeris`); chế độ nén chỉ nén khoảng cách theo phương xuyên tâm, giữ nguyên hướng.
+
+## Tỷ lệ nén
 
 Khoảng cách và kích thước thật chênh nhau quá lớn nên không thể nhìn cùng lúc, vì vậy Phase 2 dùng tỷ lệ nén và luôn hiển thị dòng cảnh báo "không theo tỷ lệ thật" (nguyên tắc 3 của `design.principles`).
 
@@ -20,9 +24,10 @@ Khoảng cách và kích thước thật chênh nhau quá lớn nên không th�
 
 Các hàm này nằm trong `web/src/model.js`. Chế độ tỷ lệ thật sẽ thêm ở Phase 3 và cho người dùng chuyển qua lại.
 
-## Chuyển động (Phase 2)
+## Chuyển động (Phase 3)
 
-- Quỹ đạo tròn, nằm trong mặt phẳng hoàng đạo (chưa có độ lệch tâm và độ nghiêng quỹ đạo); chu kỳ lấy từ `orbital_period_days`.
-- Pha ban đầu của từng hành tinh là giá trị minh họa, KHÔNG phải vị trí thật tại một thời điểm. Phase 3 thay bằng orbital elements.
-- Tự quay theo `rotation_period_h` (dấu âm là quay ngược), nghiêng trục theo `obliquity_deg`. Ở tốc độ mô phỏng cao hình ảnh quay sẽ bị răng cưa thời gian (aliasing); chấp nhận ở Phase 2.
+- Vị trí hành tinh theo ngày Julian từ yếu tố Kepler của JPL (quỹ đạo elip, có độ nghiêng thật); đồng hồ mô phỏng bắt đầu từ ngày hiện tại. Ngoài khoảng 1800-2050 hiện cảnh báo.
+- Đường quỹ đạo vẽ theo yếu tố tại thời điểm bắt đầu hoặc lúc bấm "Hôm nay"/đổi chế độ; yếu tố đổi chậm theo thế kỷ nên không vẽ lại mỗi khung hình.
+- Mặt Trăng: elip quanh Trái Đất với khoảng cách, độ lệch tâm, độ nghiêng và chu kỳ lấy từ NASA Planetary Fact Sheet; pha và hướng quỹ đạo là giá trị minh họa (giao diện có ghi chú). Chế độ nén đặt Mặt Trăng cách Trái Đất vài lần bán kính để còn nhìn thấy.
+- Tự quay theo `rotation_period_h` (dấu âm là quay ngược), nghiêng trục theo `obliquity_deg`. Ở tốc độ mô phỏng cao hình quay bị răng cưa thời gian (aliasing).
 - Tốc độ: 1, 10, 30, 365, 3650 ngày/giây.

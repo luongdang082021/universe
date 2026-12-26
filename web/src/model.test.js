@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { TAU, distanceToScene, radiusToScene, orbitAngle, orbitPosition, spinAngle, formatValue } from "./model.js";
+import { distanceToScene, radiusToScene, moonDistanceToScene, compressedPosition, truePosition, trueRadius, spinAngle, formatValue, AU_KM } from "./model.js";
 
-test("distance mapping is monotonic and anchored at Mercury", () => {
+test("distance mapping is monotonic and anchored at Mercury's mean distance", () => {
   assert.equal(distanceToScene(57.9), 12);
   assert.ok(distanceToScene(4515) > distanceToScene(1432));
 });
@@ -10,12 +10,23 @@ test("radius: larger planets are larger, sun is fixed", () => {
   assert.ok(radiusToScene(142984, "planet") > radiusToScene(12756, "planet"));
   assert.equal(radiusToScene(1391400, "star"), 5);
 });
-test("one full period returns to the start angle", () => {
-  assert.ok(Math.abs(orbitAngle(0.3, 365.2, 365.2) - (0.3 + TAU)) < 1e-12);
+test("compressed position preserves direction and compresses length", () => {
+  const p = [1.2, 0.5, 0.1];
+  const [sx, sy, sz] = compressedPosition(p);
+  const r = Math.hypot(...p);
+  assert.ok(Math.abs(sx / Math.hypot(sx, sy, sz) - p[0] / r) < 1e-12);
+  assert.ok(Math.abs(Math.hypot(sx, sy, sz) - distanceToScene((r * AU_KM) / 1e6)) < 1e-9);
 });
-test("orbit position lies on the circle", () => {
-  const p = orbitPosition(10, 1.1);
-  assert.ok(Math.abs(Math.hypot(p.x, p.z) - 10) < 1e-12);
+test("ecliptic north maps to scene +Y", () => {
+  const [, y] = truePosition([0, 0, 1]);
+  assert.ok(y > 0);
+});
+test("true scale is linear in au", () => {
+  assert.ok(Math.abs(Math.hypot(...truePosition([2, 0, 0])) - 200) < 1e-9);
+  assert.ok(Math.abs(trueRadius(AU_KM) - 100) < 1e-9);
+});
+test("moon stays outside its parent in compressed mode", () => {
+  assert.ok(moonDistanceToScene(1.1, 0.363) > 1.1 + radiusToScene(3475, "moon"));
 });
 test("retrograde spin has the opposite sign", () => {
   assert.ok(spinAngle(-5832.5, 10) < 0);

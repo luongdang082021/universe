@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 0.33
   diameter_km: 4879
@@ -39,6 +43,25 @@ data:
   moons: 0
   ring_system: No
   magnetic_field: Yes
+  elements:
+    a:
+      - 0.38709927
+      - 3.7e-7
+    e:
+      - 0.20563593
+      - 0.00001906
+    I:
+      - 7.00497902
+      - -0.00594749
+    L:
+      - 252.2503235
+      - 149472.67411175
+    long_peri:
+      - 77.45779628
+      - 0.16047689
+    long_node:
+      - 48.33076593
+      - -0.12534081
 ---
 
 # Mercury
@@ -67,6 +90,17 @@ Mercury is a planet in the Solar System. Figures below are from the NASA Planeta
 - Number of moons: 0
 - Has ring system: No
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 0.38709927 au (rate 3.7e-7 au/century)
+- e (eccentricity): 0.20563593 (rate 0.00001906/century)
+- I (inclination): 7.00497902 ° (rate -0.00594749 °/century)
+- L (mean longitude): 252.2503235 ° (rate 149472.67411175 °/century)
+- ϖ (longitude of perihelion): 77.45779628 ° (rate 0.16047689 °/century)
+- Ω (longitude of ascending node): 48.33076593 ° (rate -0.12534081 °/century)
 
 ## Source notes
 

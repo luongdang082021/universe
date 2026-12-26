@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 1898
   diameter_km: 142984
@@ -39,6 +43,25 @@ data:
   moons: 95
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 5.202887
+      - -0.00011607
+    e:
+      - 0.04838624
+      - -0.00013253
+    I:
+      - 1.30439695
+      - -0.00183714
+    L:
+      - 34.39644051
+      - 3034.74612775
+    long_peri:
+      - 14.72847983
+      - 0.21252668
+    long_node:
+      - 100.47390909
+      - 0.20469106
 ---
 
 # Jupiter
@@ -67,6 +90,17 @@ Jupiter is a planet in the Solar System. Figures below are from the NASA Planeta
 - Number of moons: 95
 - Has ring system: Yes
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 5.202887 au (rate -0.00011607 au/century)
+- e (eccentricity): 0.04838624 (rate -0.00013253/century)
+- I (inclination): 1.30439695 ° (rate -0.00183714 °/century)
+- L (mean longitude): 34.39644051 ° (rate 3034.74612775 °/century)
+- ϖ (longitude of perihelion): 14.72847983 ° (rate 0.21252668 °/century)
+- Ω (longitude of ascending node): 100.47390909 ° (rate 0.20469106 °/century)
 
 ## Source notes
 

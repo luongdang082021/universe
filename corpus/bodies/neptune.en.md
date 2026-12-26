@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 102
   diameter_km: 49528
@@ -39,6 +43,25 @@ data:
   moons: 16
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 30.06992276
+      - 0.00026291
+    e:
+      - 0.00859048
+      - 0.00005105
+    I:
+      - 1.77004347
+      - 0.00035372
+    L:
+      - -55.12002969
+      - 218.45945325
+    long_peri:
+      - 44.96476227
+      - -0.32241464
+    long_node:
+      - 131.78422574
+      - -0.00508664
 ---
 
 # Neptune
@@ -67,6 +90,17 @@ Neptune is a planet in the Solar System. Figures below are from the NASA Planeta
 - Number of moons: 16
 - Has ring system: Yes
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 30.06992276 au (rate 0.00026291 au/century)
+- e (eccentricity): 0.00859048 (rate 0.00005105/century)
+- I (inclination): 1.77004347 ° (rate 0.00035372 °/century)
+- L (mean longitude): -55.12002969 ° (rate 218.45945325 °/century)
+- ϖ (longitude of perihelion): 44.96476227 ° (rate -0.32241464 °/century)
+- Ω (longitude of ascending node): 131.78422574 ° (rate -0.00508664 °/century)
 
 ## Source notes
 

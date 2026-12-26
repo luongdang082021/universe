@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 0.33
   diameter_km: 4879
@@ -39,6 +43,25 @@ data:
   moons: 0
   ring_system: No
   magnetic_field: Yes
+  elements:
+    a:
+      - 0.38709927
+      - 3.7e-7
+    e:
+      - 0.20563593
+      - 0.00001906
+    I:
+      - 7.00497902
+      - -0.00594749
+    L:
+      - 252.2503235
+      - 149472.67411175
+    long_peri:
+      - 77.45779628
+      - 0.16047689
+    long_node:
+      - 48.33076593
+      - -0.12534081
 ---
 
 # Sao Thủy
@@ -67,6 +90,17 @@ Sao Thủy (Mercury) là hành tinh trong Hệ Mặt Trời. Các số liệu d�
 - Số mặt trăng: 0
 - Có hệ vành: Không
 - Có từ trường toàn cầu: Có
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000.
+
+- a (bán kính quỹ đạo lớn): 0.38709927 au (tốc độ 3.7e-7 au/thế kỷ)
+- e (độ lệch tâm): 0.20563593 (tốc độ 0.00001906/thế kỷ)
+- I (độ nghiêng quỹ đạo): 7.00497902 ° (tốc độ -0.00594749 °/thế kỷ)
+- L (kinh độ trung bình): 252.2503235 ° (tốc độ 149472.67411175 °/thế kỷ)
+- ϖ (kinh độ cận điểm): 77.45779628 ° (tốc độ 0.16047689 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 48.33076593 ° (tốc độ -0.12534081 °/thế kỷ)
 
 ## Ghi chú nguồn
 

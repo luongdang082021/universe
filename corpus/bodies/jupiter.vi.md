@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 1898
   diameter_km: 142984
@@ -39,6 +43,25 @@ data:
   moons: 95
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 5.202887
+      - -0.00011607
+    e:
+      - 0.04838624
+      - -0.00013253
+    I:
+      - 1.30439695
+      - -0.00183714
+    L:
+      - 34.39644051
+      - 3034.74612775
+    long_peri:
+      - 14.72847983
+      - 0.21252668
+    long_node:
+      - 100.47390909
+      - 0.20469106
 ---
 
 # Sao Mộc
@@ -67,6 +90,17 @@ Sao Mộc (Jupiter) là hành tinh trong Hệ Mặt Trời. Các số liệu dư
 - Số mặt trăng: 95
 - Có hệ vành: Có
 - Có từ trường toàn cầu: Có
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000.
+
+- a (bán kính quỹ đạo lớn): 5.202887 au (tốc độ -0.00011607 au/thế kỷ)
+- e (độ lệch tâm): 0.04838624 (tốc độ -0.00013253/thế kỷ)
+- I (độ nghiêng quỹ đạo): 1.30439695 ° (tốc độ -0.00183714 °/thế kỷ)
+- L (kinh độ trung bình): 34.39644051 ° (tốc độ 3034.74612775 °/thế kỷ)
+- ϖ (kinh độ cận điểm): 14.72847983 ° (tốc độ 0.21252668 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 100.47390909 ° (tốc độ 0.20469106 °/thế kỷ)
 
 ## Ghi chú nguồn
 

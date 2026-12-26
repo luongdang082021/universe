@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 568
   diameter_km: 120536
@@ -39,6 +43,25 @@ data:
   moons: 274
   ring_system: Yes
   magnetic_field: Yes
+  elements:
+    a:
+      - 9.53667594
+      - -0.0012506
+    e:
+      - 0.05386179
+      - -0.00050991
+    I:
+      - 2.48599187
+      - 0.00193609
+    L:
+      - 49.95424423
+      - 1222.49362201
+    long_peri:
+      - 92.59887831
+      - -0.41897216
+    long_node:
+      - 113.66242448
+      - -0.28867794
 ---
 
 # Saturn
@@ -67,6 +90,17 @@ Saturn is a planet in the Solar System. Figures below are from the NASA Planetar
 - Number of moons: 274
 - Has ring system: Yes
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 9.53667594 au (rate -0.0012506 au/century)
+- e (eccentricity): 0.05386179 (rate -0.00050991/century)
+- I (inclination): 2.48599187 ° (rate 0.00193609 °/century)
+- L (mean longitude): 49.95424423 ° (rate 1222.49362201 °/century)
+- ϖ (longitude of perihelion): 92.59887831 ° (rate -0.41897216 °/century)
+- Ω (longitude of ascending node): 113.66242448 ° (rate -0.28867794 °/century)
 
 ## Source notes
 

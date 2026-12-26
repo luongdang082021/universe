@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 0.642
   diameter_km: 6792
@@ -39,6 +43,25 @@ data:
   moons: 2
   ring_system: No
   magnetic_field: No
+  elements:
+    a:
+      - 1.52371034
+      - 0.00001847
+    e:
+      - 0.0933941
+      - 0.00007882
+    I:
+      - 1.84969142
+      - -0.00813131
+    L:
+      - -4.55343205
+      - 19140.30268499
+    long_peri:
+      - -23.94362959
+      - 0.44441088
+    long_node:
+      - 49.55953891
+      - -0.29257343
 ---
 
 # Mars
@@ -67,6 +90,17 @@ Mars is a planet in the Solar System. Figures below are from the NASA Planetary 
 - Number of moons: 2
 - Has ring system: No
 - Has global magnetic field: No
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 1.52371034 au (rate 0.00001847 au/century)
+- e (eccentricity): 0.0933941 (rate 0.00007882/century)
+- I (inclination): 1.84969142 ° (rate -0.00813131 °/century)
+- L (mean longitude): -4.55343205 ° (rate 19140.30268499 °/century)
+- ϖ (longitude of perihelion): -23.94362959 ° (rate 0.44441088 °/century)
+- Ω (longitude of ascending node): 49.55953891 ° (rate -0.29257343 °/century)
 
 ## Source notes
 

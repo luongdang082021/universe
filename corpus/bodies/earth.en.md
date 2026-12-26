@@ -18,7 +18,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 5.97
   diameter_km: 12756
@@ -40,6 +44,25 @@ data:
   moons: 1
   ring_system: No
   magnetic_field: Yes
+  elements:
+    a:
+      - 1.00000261
+      - 0.00000562
+    e:
+      - 0.01671123
+      - -0.00004392
+    I:
+      - -0.00001531
+      - -0.01294668
+    L:
+      - 100.46457166
+      - 35999.37244981
+    long_peri:
+      - 102.93768193
+      - 0.32327364
+    long_node:
+      - 0
+      - 0
 ---
 
 # Earth
@@ -68,6 +91,17 @@ Earth is a planet in the Solar System. Figures below are from the NASA Planetary
 - Number of moons: 1
 - Has ring system: No
 - Has global magnetic field: Yes
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000. For Earth these are the Earth-Moon barycenter elements.
+
+- a (semi-major axis): 1.00000261 au (rate 0.00000562 au/century)
+- e (eccentricity): 0.01671123 (rate -0.00004392/century)
+- I (inclination): -0.00001531 ° (rate -0.01294668 °/century)
+- L (mean longitude): 100.46457166 ° (rate 35999.37244981 °/century)
+- ϖ (longitude of perihelion): 102.93768193 ° (rate 0.32327364 °/century)
+- Ω (longitude of ascending node): 0 ° (rate 0 °/century)
 
 ## Source notes
 

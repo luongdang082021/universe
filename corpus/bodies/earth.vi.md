@@ -18,7 +18,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 5.97
   diameter_km: 12756
@@ -40,6 +44,25 @@ data:
   moons: 1
   ring_system: No
   magnetic_field: Yes
+  elements:
+    a:
+      - 1.00000261
+      - 0.00000562
+    e:
+      - 0.01671123
+      - -0.00004392
+    I:
+      - -0.00001531
+      - -0.01294668
+    L:
+      - 100.46457166
+      - 35999.37244981
+    long_peri:
+      - 102.93768193
+      - 0.32327364
+    long_node:
+      - 0
+      - 0
 ---
 
 # Trái Đất
@@ -68,6 +91,17 @@ Trái Đất (Earth) là hành tinh trong Hệ Mặt Trời. Các số liệu d�
 - Số mặt trăng: 1
 - Có hệ vành: Không
 - Có từ trường toàn cầu: Có
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000. Với Trái Đất, đây là tâm khối Trái Đất-Mặt Trăng.
+
+- a (bán kính quỹ đạo lớn): 1.00000261 au (tốc độ 0.00000562 au/thế kỷ)
+- e (độ lệch tâm): 0.01671123 (tốc độ -0.00004392/thế kỷ)
+- I (độ nghiêng quỹ đạo): -0.00001531 ° (tốc độ -0.01294668 °/thế kỷ)
+- L (kinh độ trung bình): 100.46457166 ° (tốc độ 35999.37244981 °/thế kỷ)
+- ϖ (kinh độ cận điểm): 102.93768193 ° (tốc độ 0.32327364 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 0 ° (tốc độ 0 °/thế kỷ)
 
 ## Ghi chú nguồn
 

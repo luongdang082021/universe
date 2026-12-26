@@ -20,7 +20,7 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 
 - `npm run sync-web` — corpus → `web/public/data/bodies.json` (git-ignored, generated). `npm run web:dev` / `npm run web:build` run it first, then Vite in `web/` (own `package.json`; run `npm install` inside `web/` once). `npm test` runs the pure-model unit tests in `web/src/`.
 
-Web app (`web/`): Vite + Three.js, plain JS (ADR-0005). `src/model.js` = pure simulation math (scales, orbits, spin); `src/main.js` = scene/UI; `src/i18n.js` = UI strings only. Physical data must come from `bodies.json`, never be hard-coded. Phase 2 uses a compressed scale and circular orbits with illustrative start phases (see `corpus/design/scale-and-motion.vi.md`); Phase 3 replaces them. Deep link for checking the UI: `?lang=en&select=saturn`.
+Web app (`web/`): Vite + Three.js, plain JS (ADR-0005). `src/model.js` = pure simulation math (scales, orbits, spin); `src/main.js` = scene/UI; `src/i18n.js` = UI strings only. Physical data must come from `bodies.json`, never be hard-coded. Positions come from JPL Keplerian elements stored in the corpus (`data.elements`, ADR-0006) via the pure `src/ephemeris.js`; two scale modes (compressed / true), see `corpus/design/scale-and-motion.vi.md`. The Moon's phase/orientation are illustrative. `npm test` includes an accuracy gate against JPL Horizons reference vectors saved in `sources/jpl-horizons/` (offline; refresh with `node tools/fetch-horizons-reference.mjs`). Element table refresh: `node tools/ingest-jpl-elements.mjs` then `npm run ingest:nasa:offline`. Deep links for checking the UI: `?lang=en&select=saturn&date=2026-12-27&scale=true`.
 
 Not yet implemented: the `plan` tool. See `corpus/plans/architecture.vi.md`.
 

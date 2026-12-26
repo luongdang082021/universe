@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 4.87
   diameter_km: 12104
@@ -39,6 +43,25 @@ data:
   moons: 0
   ring_system: No
   magnetic_field: No
+  elements:
+    a:
+      - 0.72333566
+      - 0.0000039
+    e:
+      - 0.00677672
+      - -0.00004107
+    I:
+      - 3.39467605
+      - -0.0007889
+    L:
+      - 181.9790995
+      - 58517.81538729
+    long_peri:
+      - 131.60246718
+      - 0.00268329
+    long_node:
+      - 76.67984255
+      - -0.27769418
 ---
 
 # Venus
@@ -67,6 +90,17 @@ Venus is a planet in the Solar System. Figures below are from the NASA Planetary
 - Number of moons: 0
 - Has ring system: No
 - Has global magnetic field: No
+
+## Keplerian orbital elements (J2000)
+
+Value at J2000 and rate per Julian century; valid 1800-2050 (JPL SSD, Table 1). Frame: mean ecliptic and equinox of J2000.
+
+- a (semi-major axis): 0.72333566 au (rate 0.0000039 au/century)
+- e (eccentricity): 0.00677672 (rate -0.00004107/century)
+- I (inclination): 3.39467605 ° (rate -0.0007889 °/century)
+- L (mean longitude): 181.9790995 ° (rate 58517.81538729 °/century)
+- ϖ (longitude of perihelion): 131.60246718 ° (rate 0.00268329 °/century)
+- Ω (longitude of ascending node): 76.67984255 ° (rate -0.27769418 °/century)
 
 ## Source notes
 

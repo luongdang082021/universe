@@ -14,7 +14,8 @@
     "sync-web": "node tools/sync-web.mjs",
     "test": "node --test web/src/",
     "web:dev": "npm run sync-web && npm --prefix web run dev",
-    "web:build": "npm run sync-web && npm --prefix web run build"
+    "web:build": "npm run sync-web && npm --prefix web run build",
+    "ingest:jpl:offline": "node tools/ingest-jpl-elements.mjs --offline"
   },
   "dependencies": {
     "ajv": "^8.17.1",

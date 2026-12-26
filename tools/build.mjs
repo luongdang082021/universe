@@ -1,5 +1,5 @@
 // corpus/ -> build/chunks.json + build/bm25.json
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { root, corpusDir, walk, readDoc } from "./lib/corpus.mjs";
 import { chunkDoc } from "./lib/chunk.mjs";
@@ -18,6 +18,9 @@ mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "chunks.json"), JSON.stringify(chunks));
 writeFileSync(join(out, "bm25.json"), JSON.stringify(index));
 console.log(`built ${chunks.length} chunks, ${Object.keys(index.postings).length} terms -> build/`);
+
+// Vectors from an earlier build no longer match these chunks: drop them (retrieval falls back to BM25).
+if (!process.argv.includes("--embed")) for (const f of ["vectors.i8", "vectors.json"]) rmSync(join(out, f), { force: true });
 
 // Optional: --embed also computes vectors (downloads the model on first use).
 if (process.argv.includes("--embed")) {

@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 4.87
   diameter_km: 12104
@@ -39,6 +43,25 @@ data:
   moons: 0
   ring_system: No
   magnetic_field: No
+  elements:
+    a:
+      - 0.72333566
+      - 0.0000039
+    e:
+      - 0.00677672
+      - -0.00004107
+    I:
+      - 3.39467605
+      - -0.0007889
+    L:
+      - 181.9790995
+      - 58517.81538729
+    long_peri:
+      - 131.60246718
+      - 0.00268329
+    long_node:
+      - 76.67984255
+      - -0.27769418
 ---
 
 # Sao Kim
@@ -67,6 +90,17 @@ Sao Kim (Venus) là hành tinh trong Hệ Mặt Trời. Các số liệu dưới
 - Số mặt trăng: 0
 - Có hệ vành: Không
 - Có từ trường toàn cầu: Không
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000.
+
+- a (bán kính quỹ đạo lớn): 0.72333566 au (tốc độ 0.0000039 au/thế kỷ)
+- e (độ lệch tâm): 0.00677672 (tốc độ -0.00004107/thế kỷ)
+- I (độ nghiêng quỹ đạo): 3.39467605 ° (tốc độ -0.0007889 °/thế kỷ)
+- L (kinh độ trung bình): 181.9790995 ° (tốc độ 58517.81538729 °/thế kỷ)
+- ϖ (kinh độ cận điểm): 131.60246718 ° (tốc độ 0.00268329 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 76.67984255 ° (tốc độ -0.27769418 °/thế kỷ)
 
 ## Ghi chú nguồn
 

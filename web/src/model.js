@@ -2,9 +2,11 @@
 // All physical inputs come from bodies.json (generated from the corpus).
 
 export const TAU = Math.PI * 2;
+export const AU_KM = 149597870.7;
+export const TRUE_UNITS_PER_AU = 100;
 
-// COMPRESSED scale (Phase 2 only). Real distances/sizes differ by orders of magnitude, so both
-// are compressed and the UI must say so (design.principles #3). True scale arrives in Phase 3.
+// ---- two scale modes (design.scale-and-motion). The UI must always state which one is active.
+// COMPRESSED: distance is compressed radially (direction preserved); sizes are compressed too.
 const MERCURY_DIST = 57.9; // 10^6 km, reference point of the distance mapping
 export function distanceToScene(distance1e6km) {
   return 12 * Math.sqrt(distance1e6km / MERCURY_DIST);
@@ -13,14 +15,26 @@ export function radiusToScene(diameterKm, kind) {
   if (kind === "star") return 5; // the Sun at compressed scale would swallow the inner planets
   return 0.35 * Math.pow(diameterKm / 1000, 0.45);
 }
-
-// Circular orbit (eccentricity arrives with Kepler in Phase 3). Counter-clockwise seen from +Y.
-// angle0 is an ILLUSTRATIVE start phase, not an ephemeris position (Phase 3 replaces it).
-export function orbitAngle(angle0, periodDays, tDays) {
-  return angle0 + (TAU * tDays) / periodDays;
+// Moon offset from its parent in compressed mode: a few parent radii, mildly depending on distance.
+export function moonDistanceToScene(parentRadiusScene, distance1e6km) {
+  return parentRadiusScene * 4 * Math.sqrt(distance1e6km / 0.384);
 }
-export function orbitPosition(radius, angle) {
-  return { x: radius * Math.cos(angle), z: -radius * Math.sin(angle) };
+
+// Heliocentric ecliptic vector (au) -> scene-space vector [x, y, z] (three.js: +Y up = ecliptic north).
+const toScene = ([x, y, z]) => [x, z, -y];
+export function compressedPosition(p) {
+  const r = Math.hypot(...p);
+  if (r === 0) return [0, 0, 0];
+  return toScene(p.map((v) => (v / r) * distanceToScene((r * AU_KM) / 1e6)));
+}
+export function truePosition(p) {
+  return toScene(p.map((v) => v * TRUE_UNITS_PER_AU));
+}
+export function scenePosition(p, mode) {
+  return mode === "true" ? truePosition(p) : compressedPosition(p);
+}
+export function trueRadius(radiusKm) {
+  return (radiusKm / AU_KM) * TRUE_UNITS_PER_AU;
 }
 
 // Negative rotation period in the data means retrograde spin; sign carries through.

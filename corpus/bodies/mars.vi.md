@@ -17,7 +17,11 @@ source:
   - name: NASA NSSDCA Planetary Fact Sheet
     url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/
     retrieved: 2026-12-27
-license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams"
+  - name: "JPL SSD: Approximate Positions of the Planets, Table 1"
+    url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+    retrieved: 2026-12-27
+license: "Public domain (NASA). Credit: NASA/NSSDCA, Dr. David R. Williams;
+  NASA/JPL-Caltech"
 data:
   mass_1e24_kg: 0.642
   diameter_km: 6792
@@ -39,6 +43,25 @@ data:
   moons: 2
   ring_system: No
   magnetic_field: No
+  elements:
+    a:
+      - 1.52371034
+      - 0.00001847
+    e:
+      - 0.0933941
+      - 0.00007882
+    I:
+      - 1.84969142
+      - -0.00813131
+    L:
+      - -4.55343205
+      - 19140.30268499
+    long_peri:
+      - -23.94362959
+      - 0.44441088
+    long_node:
+      - 49.55953891
+      - -0.29257343
 ---
 
 # Sao Hỏa
@@ -67,6 +90,17 @@ Sao Hỏa (Mars) là hành tinh trong Hệ Mặt Trời. Các số liệu dướ
 - Số mặt trăng: 2
 - Có hệ vành: Không
 - Có từ trường toàn cầu: Không
+
+## Yếu tố quỹ đạo Kepler (J2000)
+
+Giá trị tại J2000 và tốc độ thay đổi theo thế kỷ Julian; hợp lệ 1800-2050 (JPL SSD, Table 1). Hệ quy chiếu: hoàng đạo và xuân phân trung bình J2000.
+
+- a (bán kính quỹ đạo lớn): 1.52371034 au (tốc độ 0.00001847 au/thế kỷ)
+- e (độ lệch tâm): 0.0933941 (tốc độ 0.00007882/thế kỷ)
+- I (độ nghiêng quỹ đạo): 1.84969142 ° (tốc độ -0.00813131 °/thế kỷ)
+- L (kinh độ trung bình): -4.55343205 ° (tốc độ 19140.30268499 °/thế kỷ)
+- ϖ (kinh độ cận điểm): -23.94362959 ° (tốc độ 0.44441088 °/thế kỷ)
+- Ω (kinh độ điểm mọc): 49.55953891 ° (tốc độ -0.29257343 °/thế kỷ)
 
 ## Ghi chú nguồn
 
