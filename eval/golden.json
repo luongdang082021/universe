@@ -280,6 +280,31 @@
         "body.asteroid-belt.sample",
         "body.asteroid-belt"
       ]
+    },
+    {
+      "q": "Io is the most volcanically active moon of Jupiter",
+      "expect": [
+        "body.io"
+      ]
+    },
+    {
+      "q": "Mặt trăng Titan của Sao Thổ có khí quyển dày",
+      "expect": [
+        "body.titan"
+      ]
+    },
+    {
+      "q": "Miranda moon of Uranus cliffs",
+      "expect": [
+        "body.miranda"
+      ]
+    },
+    {
+      "q": "quỹ đạo của Triton quay ngược chiều",
+      "expect": [
+        "body.triton",
+        "body.triton.orbit"
+      ]
     }
   ]
 }

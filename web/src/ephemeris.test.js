@@ -97,3 +97,28 @@ test("Halley moves continuously: one-second steps are tiny at any date (regressi
     assert.ok(max < 1e-6, `jd ${jd0}: max 1-s step ${max} au`); // < ~150 km per second
   }
 });
+
+// ---- Phase 7: satellites vs JPL Horizons (offline reference, 2000-2050, vectors relative to the parent planet)
+import { satellitePosition } from "./ephemeris.js";
+const sats = load("jpl-sat/satellites.json").satellites;
+const satRef = load("jpl-horizons/satellite-vectors.json").satellites;
+const WIN = [Date.parse("2000-01-01T00:00:00Z") / 86400000 + 2440587.5, Date.parse("2050-01-01T00:00:00Z") / 86400000 + 2440587.5];
+for (const [slug, s] of Object.entries(sats)) {
+  test(`satellite ${slug}: within the documented error against Horizons (2000-2050)`, () => {
+    let max = 0;
+    for (const [jd, x, y, z] of satRef[slug].filter((p) => p[0] >= WIN[0] && p[0] <= WIN[1])) {
+      const m = satellitePosition(s, jd);
+      max = Math.max(max, Math.hypot(m[0] - x, m[1] - y, m[2] - z) / s.a_km);
+    }
+    assert.ok(max <= s.fit.max_frac_a * 1.05 + 1e-4, `${slug}: ${max} vs documented ${s.fit.max_frac_a}`);
+    if (s.fit.rms_frac_a < 0.05) assert.ok(max < 0.08, `${slug}: ${max}`); // tiers A/B stay within 8% of the orbital radius
+  });
+}
+test("satellites: the orbit radius stays within a(1-e)..a(1+e) and the period matches the mean motion", () => {
+  for (const [slug, s] of Object.entries(sats)) {
+    for (let k = 0; k < 50; k++) {
+      const r = Math.hypot(...satellitePosition(s, 2460000 + k * 7.3));
+      assert.ok(r >= s.a_km * (1 - s.e) * 0.999 && r <= s.a_km * (1 + s.e) * 1.001, `${slug} r=${r}`);
+    }
+  }
+});

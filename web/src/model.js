@@ -15,9 +15,10 @@ export function radiusToScene(diameterKm, kind) {
   if (kind === "star") return 5; // the Sun at compressed scale would swallow the inner planets
   return 0.35 * Math.pow(diameterKm / 1000, 0.45);
 }
-// Moon offset from its parent in compressed mode: a few parent radii, mildly depending on distance.
-export function moonDistanceToScene(parentRadiusScene, distance1e6km) {
-  return parentRadiusScene * 4 * Math.sqrt(distance1e6km / 0.384);
+// Satellite distance from its parent's centre in compressed mode: always clear of the parent (>= 1.6 parent radii, which also clears
+// Saturn's rings at 2.3 R only for the moons beyond Mimas) and growing with the square root of the real distance, so the order is kept.
+export function satelliteDistanceToScene(parentRadiusScene, distance1e6km) {
+  return parentRadiusScene * (1.6 + 3.5 * Math.sqrt(distance1e6km / 0.384));
 }
 
 // Heliocentric ecliptic vector (au) -> scene-space vector [x, y, z] (three.js: +Y up = ecliptic north).
@@ -66,4 +67,9 @@ export function speedParts(simSecPerSec) {
 export function formatValue(v, digits = 3) {
   if (typeof v !== "number") return String(v);
   return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString("en-US") : String(Number(v.toPrecision(digits)));
+}
+
+// Direction a tidally locked body must face: yaw (rotation about +Y) that turns the sphere's local +X toward `toParent` (scene axes, y up).
+export function tidalLockYaw(toParentX, toParentZ) {
+  return Math.atan2(-toParentZ, toParentX);
 }

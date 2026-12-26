@@ -7,14 +7,20 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { STR } from "./i18n.js";
 import { loadRag, enableSemantic, ask, bodySlug, describe } from "./rag.js";
-import { SPEEDS, DEFAULT_SPEED_IDX, speedParts, AU_KM, radiusToScene, moonDistanceToScene, scenePosition, scenePositionInto, trueRadius, spinAngle, formatValue } from "./model.js";
-import { J2000, jdFromDate, dateFromJd, inValidRange, heliocentricPosition, orbitPath, moonPosition, osculatingPosition, osculatingPath, propagateSample } from "./ephemeris.js";
+import { SPEEDS, DEFAULT_SPEED_IDX, speedParts, AU_KM, radiusToScene, satelliteDistanceToScene, tidalLockYaw, scenePosition, scenePositionInto, trueRadius, spinAngle, formatValue } from "./model.js";
+import { J2000, jdFromDate, dateFromJd, inValidRange, heliocentricPosition, orbitPath, satellitePosition, satellitePath, osculatingPosition, osculatingPath, propagateSample } from "./ephemeris.js";
 
 const BASE = import.meta.env.BASE_URL;
 // Visual-only configuration (not physical data): texture files, fallback colours, atmosphere rim colours.
 const TEXTURES = {
   sun: "2k_sun.jpg", mercury: "2k_mercury.jpg", venus: "2k_venus_atmosphere.jpg", earth: "2k_earth_daymap.jpg", moon: "2k_moon.jpg",
   mars: "2k_mars.jpg", jupiter: "2k_jupiter.jpg", saturn: "2k_saturn.jpg", uranus: "2k_uranus.jpg", neptune: "2k_neptune.jpg",
+};
+// Colours of moons without a texture: ILLUSTRATIVE (mean albedo tint), not measured surface maps.
+const MOON_COLORS = {
+  phobos: 0x8a7f78, deimos: 0x9a8f86, io: 0xe0c85a, europa: 0xd8cdb8, ganymede: 0x9c9488, callisto: 0x6b625a, amalthea: 0xa8553a,
+  mimas: 0xc4c4c4, enceladus: 0xf2f4f6, tethys: 0xe0e0e0, dione: 0xd2d2d2, rhea: 0xcfcfcf, titan: 0xd9a24a, hyperion: 0xb59a7a, iapetus: 0x9a8f80, phoebe: 0x504c48,
+  ariel: 0xbcbcbc, umbriel: 0x7c7c7c, titania: 0xa8a29a, oberon: 0x938c84, miranda: 0xb0b0b0, triton: 0xe3d3c8, nereid: 0x9c9c9c, proteus: 0x7e7e7e,
 };
 const COLORS = {
   sun: 0xffd27a, mercury: 0xa8a29e, venus: 0xe3c07e, earth: 0x4f8fe0, moon: 0xb9b9b9, mars: 0xc1583a,
@@ -99,15 +105,15 @@ function atmosphereMaterial(color) {
 const bodies = []; // { data, slug, pivot, mesh, el, isSun, isMoon, isComet, orbitLine, extras }
 const pickables = [];
 let markers = null, cometDot = null, belt = null, beltRows = null, beltEpoch = 0, tail = null;
-const MOON_PHASE0 = 0.6, MOON_NODE_DEG = 100; // illustrative (see design.scale-and-motion)
+const FIT_WINDOW = [2451544.5, 2469807.5]; // 2000-01-01 .. 2050-01-01: the range the satellite mean elements were tuned for
 
 function build(list, sample) {
-  const wanted = (b) => b.kind === "star" || (b.kind === "planet" && b.data.elements) || b.slug === "moon" || (b.kind === "comet" && b.data.semi_major_axis_au);
+  const wanted = (b) => b.kind === "star" || (b.kind === "planet" && b.data.elements) || (b.kind === "moon" && b.data.sat) || (b.kind === "comet" && b.data.semi_major_axis_au);
   const shown = list.filter(wanted).sort((a, b) => (a.data.distance_from_sun_1e6_km ?? 0) - (b.data.distance_from_sun_1e6_km ?? 0));
   for (const b of shown) {
     const d = b.data, isSun = b.kind === "star", isMoon = b.kind === "moon", isComet = b.kind === "comet";
     const diameterKm = isSun ? d.radius_km * 2 : isComet ? 1 : d.diameter_km;
-    const color = COLORS[b.slug] ?? 0xcccccc;
+    const color = COLORS[b.slug] ?? MOON_COLORS[b.slug] ?? 0xcccccc;
     const map = TEXTURES[b.slug] ? tex(TEXTURES[b.slug]) : null;
     const mat = isSun ? new THREE.MeshBasicMaterial({ map, color: new THREE.Color(1.35, 1.2, 1.0) })
       : new THREE.MeshStandardMaterial({ map, color: map ? 0xffffff : color, roughness: 0.9 });
@@ -122,7 +128,7 @@ function build(list, sample) {
     el.className = "label";
     pivot.add(new CSS2DObject(el));
 
-    const entry = { data: b, slug: b.slug, pivot, mesh, el, isSun, isMoon, isComet, diameterKm, radiusScene: 1, orbitLine: null, extras: [], clouds: null };
+    const entry = { data: b, slug: b.slug, parentSlug: b.parent, pivot, mesh, el, isSun, isMoon, isComet, diameterKm, radiusScene: 1, orbitLine: null, extras: [], clouds: null };
 
     // decorations scale with the body: { obj, factor }
     if (ATMOSPHERE[b.slug]) {
@@ -148,6 +154,13 @@ function build(list, sample) {
       tail.geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array([0.75, 0.9, 1, 0, 0, 0]), 3));
       tail.frustumCulled = false;
       pivot.add(tail);
+    }
+    if (isMoon) { // orbit drawn parent-relative every frame while the moon is visible (the orbit precesses and the parent moves)
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(96 * 3), 3));
+      entry.moonLine = new THREE.LineLoop(g, new THREE.LineBasicMaterial({ color: 0x55658a, transparent: true, opacity: 0.8 }));
+      entry.moonLine.frustumCulled = false;
+      scene.add(entry.moonLine);
     }
     if (d.elements || isComet) {
       entry.orbitLine = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: isComet ? 0x4a7a9a : 0x3a4766 }));
@@ -214,7 +227,7 @@ function renderStatic() {
   $("speed").max = String(SPEEDS.length - 1);
   $("speed").value = String(speedIdx);
   const sp = speedParts(SPEEDS[speedIdx]);
-  $("speed-out").textContent = sp.unit === "x" ? t().realTime : `${sp.value.toLocaleString("en-US", { maximumFractionDigits: 1 })} ${t().units[sp.unit]}${t().perSec}`;
+  $("speed-out").textContent = sp.unit === "x" ? t().realTime : `${sp.value.toLocaleString("en-US", { maximumFractionDigits: 1 })} ${sp.value === 1 ? t().units[sp.unit][0] : t().units[sp.unit][1]}${t().perSec}`;
   $("credits").textContent = t().credits(beltRows?.length ?? 0);
   $("ask-toggle").textContent = t().ask.toggle;
   $("ask-q").placeholder = t().ask.placeholder;
@@ -234,12 +247,29 @@ function renderInfo() {
   const rows = Object.entries(t().fields).filter(([k]) => d[k] !== undefined)
     .map(([k, [label, unit]]) => `<dt>${label}</dt><dd>${formatValue(d[k])}${unit ? " " + unit : ""}</dd>`).join("");
   const src = (b.source ?? [])[0];
-  const note = selected.isMoon ? t().moonNote : selected.isComet ? t().cometNote : "";
+  const tier = d.sat_fit?.tier;
+  const note = selected.isMoon ? `${t().moonNote}. ${t().moonAccuracy[tier] ?? ""}` : selected.isComet ? t().cometNote : "";
   panel.hidden = false;
   panel.innerHTML = `<h2></h2><div class="kind">${t().kind[b.kind] ?? b.kind}</div><dl>${rows}</dl>
     <div class="src" id="live"></div>${note ? `<div class="src">${note}</div>` : ""}
     <div class="src">${t().source}: <a href="${src?.url ?? "#"}" target="_blank" rel="noopener" style="color:inherit">${src?.name ?? ""}</a></div>`;
   panel.querySelector("h2").textContent = b.name[lang];
+  const kids = bodies.filter((x) => x.isMoon && x.parentSlug === selected.slug);
+  if (kids.length) { // moons of this planet: buttons to fly to each
+    const box = document.createElement("div");
+    box.className = "moons";
+    const h = document.createElement("div");
+    h.className = "src";
+    h.textContent = `${t().moonsOf} (${kids.length})`;
+    box.append(h);
+    for (const k of kids) {
+      const btn = document.createElement("button");
+      btn.textContent = k.data.name[lang];
+      btn.onclick = () => focusBody(k);
+      box.append(btn);
+    }
+    panel.append(box);
+  }
   addDescription(panel, selected);
 }
 
@@ -299,7 +329,7 @@ function focusBody(entry) {
   entry.pivot.getWorldPosition(follow);
   const dir = camera.position.clone().sub(follow).normalize();
   controls.target.copy(follow);
-  camera.position.copy(follow).addScaledVector(dir, Math.max(entry.radiusScene * 6, 4));
+  camera.position.copy(follow).addScaledVector(dir, mode === "true" ? Math.max(entry.radiusScene * 8, 0.02) : Math.max(entry.radiusScene * 6, 4));
   followLocked = true;
 }
 async function runAsk(q) {
@@ -376,11 +406,11 @@ renderer.domElement.addEventListener("pointerup", (e) => {
   if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 4) return;
   ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  let hit = ray.intersectObjects(pickables)[0]?.object.userData.entry ?? null;
+  let hit = ray.intersectObjects(pickables).map((h) => h.object.userData.entry).find((en) => en.pivot.visible) ?? null;
   if (!hit) { // sub-pixel bodies (true scale, comet): pick the nearest marker on screen
     let best = 14;
     for (const b of bodies) {
-      if (mode !== "true" && !b.isComet) continue;
+      if ((mode !== "true" && !b.isComet) || !b.pivot.visible) continue;
       const p = b.pivot.position.clone().project(camera);
       if (p.z > 1) continue;
       const dpx = Math.hypot(((p.x - ndc.x) * innerWidth) / 2, ((p.y - ndc.y) * innerHeight) / 2);
@@ -408,27 +438,52 @@ const helio = {}; // slug -> heliocentric ecliptic position (au) for the live re
 let beltAu = null;
 const sunDir = new THREE.Vector3();
 
+const moonVec = new THREE.Vector3();
 function updatePositions() {
   for (const b of bodies) {
-    if (b.isSun || b.isMoon) continue; // the Moon is placed relative to Earth below
+    if (b.isSun || b.isMoon) continue; // moons are placed relative to their planet below
     const p = b.isComet ? osculatingPosition(b.data.data, jd) : heliocentricPosition(b.data.data.elements, jd);
     helio[b.slug] = p;
     b.pivot.position.set(...scenePosition(p, mode));
   }
-  const moon = bodyOf("moon"), earth = bodyOf("earth");
-  if (moon && earth) {
-    const m = moon.data.data;
-    const off = moonPosition({
-      a_au: (m.distance_from_parent_1e6_km * 1e6) / AU_KM, e: m.orbital_eccentricity,
-      incDeg: m.orbital_inclination_deg, periodDays: m.orbital_period_days, phase0: MOON_PHASE0, nodeDeg: MOON_NODE_DEG,
-    }, jd);
+  // satellites: parent-relative mean-element positions (km, ecliptic) -> scene offset
+    for (const b of bodies) {
+    if (!b.isMoon) continue;
+    const parent = bodyOf(b.parentSlug);
+    if (!parent) continue;
+    const off = satellitePosition(b.data.data.sat, jd);
     const len = Math.hypot(...off);
-    const k = mode === "true" ? 100 : moonDistanceToScene(earth.radiusScene, (len * AU_KM) / 1e6) / len;
-    const e = earth.pivot.position;
-    moon.pivot.position.set(e.x + off[0] * k, e.y + off[2] * k, e.z - off[1] * k);
+    const k = mode === "true" ? 100 / AU_KM : satelliteDistanceToScene(parent.radiusScene, b.data.data.distance_from_parent_1e6_km ?? b.data.data.sat.a_km / 1e6) / len;
+    b.offsetScale = k;
+    const pp = parent.pivot.position;
+    b.pivot.position.set(pp.x + off[0] * k, pp.y + off[2] * k, pp.z - off[1] * k);
+    if (b.data.data.synchronous_rotation) { // tidal lock: the same face toward the planet
+      moonVec.copy(pp).sub(b.pivot.position);
+      b.mesh.rotation.y = tidalLockYaw(moonVec.x, moonVec.z);
+    }
+  }
+  // moons are shown only near their planet (or when they, their planet or a sibling is selected): 25 labels would bury the planets
+  const focusParent = selected ? (selected.isMoon ? selected.parentSlug : selected.slug) : null;
+  for (const b of bodies) {
+    if (!b.isMoon) continue;
+    const parent = bodyOf(b.parentSlug);
+    const near = parent && camera.position.distanceTo(parent.pivot.position) < Math.max(8 * parent.radiusScene, 12);
+    const vis = Boolean(parent) && (near || focusParent === b.parentSlug);
+    b.pivot.visible = vis;
+    b.moonLine.visible = vis;
+    if (vis) {
+      const arr = b.moonLine.geometry.attributes.position.array, pp = parent.pivot.position;
+      satellitePath(b.data.data.sat, jd, 96).forEach((p, j) => {
+        arr[3 * j] = pp.x + p[0] * b.offsetScale; arr[3 * j + 1] = pp.y + p[2] * b.offsetScale; arr[3 * j + 2] = pp.z - p[1] * b.offsetScale;
+      });
+      b.moonLine.geometry.attributes.position.needsUpdate = true;
+    }
   }
   const mp = markers.geometry.attributes.position;
-  bodies.forEach((b, i) => mp.setXYZ(i, b.pivot.position.x, b.pivot.position.y, b.pivot.position.z));
+  bodies.forEach((b, i) => {
+    const q = b.isMoon && !b.pivot.visible ? bodyOf(b.parentSlug)?.pivot.position ?? b.pivot.position : b.pivot.position; // hidden moons: dot sits on the planet
+    mp.setXYZ(i, q.x, q.y, q.z);
+  });
   mp.needsUpdate = true;
 
   const comet = bodies.find((b) => b.isComet);
@@ -471,7 +526,7 @@ function frame() {
   updatePositions();
   for (const b of bodies) {
     const rot = b.data.data.rotation_period_h;
-    if (rot) b.mesh.rotation.y = spinAngle(rot, jd - J2000);
+    if (rot && !(b.isMoon && b.data.data.synchronous_rotation)) b.mesh.rotation.y = spinAngle(rot, jd - J2000);
     if (b.clouds) b.clouds.rotation.y = spinAngle(rot, jd - J2000) * 1.06;
   }
   if (selected) { // keep the camera target on the selected body as it moves
@@ -481,7 +536,12 @@ function frame() {
     controls.target.add(delta.multiplyScalar(followLocked || mode === "true" ? 1 : 0.12));
     camera.position.add(delta);
     const live = $("live");
-    if (live && helio[selected.slug]) live.textContent = `${t().live}: ${Math.hypot(...helio[selected.slug]).toFixed(3)} au`;
+    if (live && selected.isMoon) {
+      const parent = bodyOf(selected.parentSlug);
+      const km = parent ? Math.hypot(...satellitePosition(selected.data.data.sat, jd)) : 0;
+      const outside = jd < FIT_WINDOW[0] || jd > FIT_WINDOW[1];
+      live.textContent = `${t().liveParent}: ${Math.round(km).toLocaleString("en-US")} km${outside ? ` ⚠ ${t().moonOutside}` : ""}`;
+    } else if (live && helio[selected.slug]) live.textContent = `${t().live}: ${Math.hypot(...helio[selected.slug]).toFixed(3)} au`;
   }
   const ok = inValidRange(jd);
   $("clock").textContent = `${t().date}: ${(SPEEDS[speedIdx] < 86400 ? dateFromJd(jd).toISOString().replace("T", " ").slice(0, 19) + " UTC" : dateFromJd(jd).toISOString().slice(0, 10))}${ok ? "" : ` ⚠ ${t().outOfRange}`}`;

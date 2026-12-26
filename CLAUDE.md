@@ -26,6 +26,8 @@ Phase 5 (ADR-0008): the Q&A panel (`web/src/rag.js`) loads `web/public/rag/` (`n
 
 Phase 6: `.github/workflows/check.yml` also deploys `web/dist` to GitHub Pages on `main` (needs Pages source = GitHub Actions). The page auto-disables bloom if the first frames are slow unless `?fx=` is given.
 
+Phase 7 satellites: `npm run ingest:satellites[:offline]` = `ingest-satellites` (JPL mean elements + physical params -> `sources/jpl-sat/satellites.json`) + `fit-satellites` (tunes mean motion against `sources/jpl-horizons/satellite-vectors.json`, refresh with `node tools/fetch-horizons-satellites.mjs`) + `build-satellite-docs` (writes `corpus/bodies/<slug>.orbit.*`, generated). The simulated list lives in `tools/lib/satellites.mjs`. Accuracy tiers and limits: `corpus/design/satellites.vi.md`. Re-running ingest overwrites the fit, so always run all three.
+
 Deep links for checking the UI: `?lang=en&select=saturn&date=2026-12-27&scale=true` (also `ask=<question>`).
 
 Supporting tools (ADR-0007, all `npm run <name> -- args`):

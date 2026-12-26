@@ -25,7 +25,9 @@
     "screenshot": "node tools/screenshot.mjs",
     "budget": "node tools/budget.mjs",
     "ingest:textures": "node tools/ingest-textures.mjs",
-    "ingest:small-bodies": "node tools/ingest-small-bodies.mjs"
+    "ingest:small-bodies": "node tools/ingest-small-bodies.mjs",
+    "ingest:satellites": "node tools/ingest-satellites.mjs && node tools/fit-satellites.mjs && node tools/build-satellite-docs.mjs",
+    "ingest:satellites:offline": "node tools/ingest-satellites.mjs --offline && node tools/fit-satellites.mjs && node tools/build-satellite-docs.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

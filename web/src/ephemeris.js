@@ -120,3 +120,32 @@ export function propagateSample(rows, epochJd, jd, out) {
   }
   return out;
 }
+
+// ---- planetary satellites (Phase 7): JPL "Planetary Satellite Mean Elements" at J2000 + precession rates.
+// s: { a_km, e, w_deg, M_deg, i_deg, node_deg, n_deg_day (mean longitude rate), papsis_yr, pnode_yr, frame: "ecliptic" | "laplace", pole_ra_deg, pole_dec_deg,
+//      }  papsis_yr / pnode_yr are SIGNED precession periods (fitted, see tools/fit-satellites.mjs and design.satellites)
+// Returns the position (km) relative to the parent planet's centre, in the heliocentric ecliptic J2000 axes.
+// Mean elements are NOT an ephemeris: errors are documented per satellite in design.satellites.
+const OBLIQ_J2000 = 23.4392911 * RAD;
+export function satellitePosition(s, jd, meanAnomalyRad = null) {
+  const t = jd - (s.epoch_jd ?? J2000);
+  // n_deg_day is the rate of the MEAN LONGITUDE (360 / sidereal period); the mean anomaly rate is that minus the apsis and node rates.
+  const wRate = s.papsis_yr ? 360 / (365.25 * s.papsis_yr) : 0; // signed periods: negative = angle decreases
+  const nodeRate = s.pnode_yr ? 360 / (365.25 * s.pnode_yr) : 0;
+  const M = meanAnomalyRad ?? (s.M_deg + (s.n_deg_day - wRate - nodeRate) * t) * RAD;
+  const w = (s.w_deg + wRate * t) * RAD;
+  const node = (s.node_deg + nodeRate * t) * RAD;
+  const E = solveKepler(M, s.e);
+  const [x, y, z] = rotateToEcliptic(s.a_km * (Math.cos(E) - s.e), s.a_km * Math.sqrt(1 - s.e * s.e) * Math.sin(E), s.i_deg * RAD, node, w);
+  if (s.frame === "ecliptic") return [x, y, z];
+  // Laplace-plane frame -> ICRF equator: Rz(ra + 90°) Rx(90° - dec); then equator -> ecliptic: Rx(-obliquity)
+  const a = (s.pole_ra_deg + 90) * RAD, b = (90 - s.pole_dec_deg) * RAD;
+  const y1 = y * Math.cos(b) - z * Math.sin(b), z1 = y * Math.sin(b) + z * Math.cos(b);
+  const x2 = x * Math.cos(a) - y1 * Math.sin(a), y2 = x * Math.sin(a) + y1 * Math.cos(a);
+  return [x2, y2 * Math.cos(OBLIQ_J2000) + z1 * Math.sin(OBLIQ_J2000), -y2 * Math.sin(OBLIQ_J2000) + z1 * Math.cos(OBLIQ_J2000)];
+}
+
+// The satellite's current (mean) orbit as n points evenly spaced in mean anomaly, km, parent-relative ecliptic axes.
+export function satellitePath(s, jd, n = 96) {
+  return Array.from({ length: n }, (_, k) => satellitePosition(s, jd, (k / n) * 2 * Math.PI));
+}

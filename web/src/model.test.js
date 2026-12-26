@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { scenePositionInto, scenePosition, distanceToScene, radiusToScene, moonDistanceToScene, compressedPosition, truePosition, trueRadius, spinAngle, formatValue, AU_KM } from "./model.js";
+import { scenePositionInto, scenePosition, distanceToScene, radiusToScene, satelliteDistanceToScene, tidalLockYaw, compressedPosition, truePosition, trueRadius, spinAngle, formatValue, AU_KM } from "./model.js";
 
 test("distance mapping is monotonic and anchored at Mercury's mean distance", () => {
   assert.equal(distanceToScene(57.9), 12);
@@ -26,7 +26,7 @@ test("true scale is linear in au", () => {
   assert.ok(Math.abs(trueRadius(AU_KM) - 100) < 1e-9);
 });
 test("moon stays outside its parent in compressed mode", () => {
-  assert.ok(moonDistanceToScene(1.1, 0.363) > 1.1 + radiusToScene(3475, "moon"));
+  assert.ok(satelliteDistanceToScene(1.1, 0.363) > 1.1 + radiusToScene(3475, "moon"));
 });
 test("retrograde spin has the opposite sign", () => {
   assert.ok(spinAngle(-5832.5, 10) < 0);
@@ -54,4 +54,17 @@ test("speeds: ascending, real time first, labels use natural units", () => {
   assert.deepEqual(speedParts(21600), { value: 6, unit: "h" });
   assert.deepEqual(speedParts(604800), { value: 7, unit: "d" });
   assert.deepEqual(speedParts(315576000), { value: 10, unit: "y" });
+});
+
+test("satellite distance: clears the parent, keeps the real order, Phobos stays outside Mars", () => {
+  const R = 2;
+  const d = [0.009, 0.023, 0.4218, 0.6711, 1.0704, 1.8827].map((x) => satelliteDistanceToScene(R, x));
+  for (let i = 1; i < d.length; i++) assert.ok(d[i] > d[i - 1]);
+  assert.ok(d[0] >= 1.6 * R);
+});
+test("tidal lock yaw turns local +X toward the parent", () => {
+  for (const [dx, dz] of [[1, 0], [0, 1], [-1, 0], [0, -1], [0.6, -0.8]]) {
+    const th = tidalLockYaw(dx, dz); // rotation about +Y maps local +X to (cos th, 0, -sin th)
+    assert.ok(Math.abs(Math.cos(th) - dx / Math.hypot(dx, dz)) < 1e-12 && Math.abs(-Math.sin(th) - dz / Math.hypot(dx, dz)) < 1e-12);
+  }
 });
