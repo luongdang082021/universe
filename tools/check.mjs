@@ -14,6 +14,7 @@ const steps = [
   ["sync-web", ...node("tools/sync-web.mjs")],
   [`build${embed ? " + embed" : ""}`, ...node("tools/build.mjs", ...(embed ? ["--embed"] : []))],
   ["eval", ...node("tools/eval.mjs")],
+  ["export-rag (web artefacts)", ...node("tools/export-rag.mjs")],
   ["unit + accuracy tests", ...node("--test", "web/src/")],
   ...(web ? [["web build", process.platform === "win32" ? "npm.cmd" : "npm", ["--prefix", "web", "run", "build"]], ["web size budget", process.execPath, ["tools/budget.mjs"]]] : []),
 ];

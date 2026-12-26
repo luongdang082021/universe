@@ -12,10 +12,24 @@
     <header id="bar">
       <h1 id="title"></h1>
       <span id="scale-note"></span>
+      <button id="ask-toggle"></button>
       <button id="fx"></button>
       <button id="scale"></button>
       <button id="lang" aria-label="Language">EN</button>
     </header>
+    <aside id="ask" hidden>
+      <form id="ask-form">
+        <input id="ask-q" type="search" autocomplete="off" />
+        <button id="ask-go" type="submit"></button>
+      </form>
+      <div id="ask-mode"></div>
+      <div id="ask-sem-row" hidden>
+        <button id="ask-sem" type="button"></button>
+        <progress id="ask-prog" max="1" value="0" hidden></progress>
+      </div>
+      <label id="ask-proj-row"><input id="ask-proj" type="checkbox" /> <span id="ask-proj-l"></span></label>
+      <div id="ask-results" aria-live="polite"></div>
+    </aside>
     <aside id="info" hidden></aside>
     <footer id="controls">
       <button id="play"></button>

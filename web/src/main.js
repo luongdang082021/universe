@@ -6,6 +6,7 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { STR } from "./i18n.js";
+import { loadRag, enableSemantic, ask, bodySlug, describe } from "./rag.js";
 import { SPEEDS, AU_KM, radiusToScene, moonDistanceToScene, scenePosition, scenePositionInto, trueRadius, spinAngle, formatValue } from "./model.js";
 import { J2000, jdFromDate, dateFromJd, inValidRange, heliocentricPosition, orbitPath, moonPosition, osculatingPosition, osculatingPath, propagateSample } from "./ephemeris.js";
 
@@ -173,6 +174,7 @@ const bodyOf = (slug) => bodies.find((b) => b.slug === slug);
 // ---------- state & UI
 let jd = params.get("date") ? jdFromDate(new Date(params.get("date") + "T00:00:00Z")) : jdFromDate(new Date());
 let playing = true, speedIdx = 2, selected = null, followLocked = false;
+let rag = null, ragLoading = null, lastAsk = null; // browser RAG state (loaded lazily)
 const orbitOf = (b) => (b.isComet ? osculatingPath(b.data.data, 720) : orbitPath(b.data.data.elements, jd));
 
 function applyMode() {
@@ -205,6 +207,12 @@ function renderStatic() {
   $("lang").textContent = lang === "vi" ? "EN" : "VI";
   $("speed-out").textContent = `${SPEEDS[speedIdx].toLocaleString("en-US")} ${t().daysPerSec}`;
   $("credits").textContent = t().credits(beltRows?.length ?? 0);
+  $("ask-toggle").textContent = t().ask.toggle;
+  $("ask-q").placeholder = t().ask.placeholder;
+  $("ask-go").textContent = t().ask.go;
+  $("ask-proj-l").textContent = t().ask.includeProject;
+  renderAskChrome();
+  if (lastAsk) runAsk(lastAsk);
   document.documentElement.lang = lang;
   for (const b of bodies) b.el.textContent = b.data.name[lang];
   renderInfo();
@@ -223,6 +231,27 @@ function renderInfo() {
     <div class="src" id="live"></div>${note ? `<div class="src">${note}</div>` : ""}
     <div class="src">${t().source}: <a href="${src?.url ?? "#"}" target="_blank" rel="noopener" style="color:inherit">${src?.name ?? ""}</a></div>`;
   panel.querySelector("h2").textContent = b.name[lang];
+  addDescription(panel, selected);
+}
+
+// Narrative description from the Wikipedia-derived corpus document (needs the RAG data; loaded on demand).
+function addDescription(panel, entry) {
+  if (!rag) { ensureRag().then(() => { if (selected === entry) renderInfo(); }); return; }
+  const d = describe(rag, entry.slug, lang);
+  if (!d) return;
+  const p = document.createElement("p");
+  p.className = "desc";
+  p.textContent = d.text; // textContent: corpus text is never injected as HTML
+  const s = document.createElement("div");
+  s.className = "desc-src";
+  const a = document.createElement("a");
+  a.href = d.source.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = d.source.name;
+  s.append(`${t().ask.about} · `, a, ` · CC BY-SA 4.0`);
+  const more = document.createElement("button");
+  more.className = "ask-more";
+  more.textContent = t().ask.askMore;
+  more.onclick = () => { openAsk(); $("ask-q").value = entry.data.name[lang]; $("ask-q").focus(); };
+  panel.append(p, s, more);
 }
 
 function select(entry) {
@@ -242,6 +271,87 @@ $("lang").onclick = () => { lang = lang === "vi" ? "en" : "vi"; renderStatic(); 
 $("fx").onclick = () => { fxOn = !fxOn; renderStatic(); };
 $("scale").onclick = () => { mode = mode === "true" ? "compressed" : "true"; applyMode(); };
 $("now").onclick = () => { jd = jdFromDate(new Date()); applyMode(); };
+
+// ---------- Q&A (browser RAG, ADR-0008)
+function ensureRag() {
+  ragLoading ??= loadRag(BASE).then((r) => { rag = r ?? false; renderAskChrome(); return rag; }).catch((e) => { console.error(e); rag = false; renderAskChrome(); return false; });
+  return ragLoading;
+}
+function openAsk() { $("ask").hidden = false; ensureRag(); renderAskChrome(); }
+function renderAskChrome() {
+  const A = t().ask;
+  const status = rag === null ? (ragLoading ? A.loadingRag : "") : rag === false ? A.noRag : rag.semantic ? A.modeSemantic : A.modeKeyword;
+  $("ask-mode").textContent = status;
+  $("ask-sem-row").hidden = !(rag && rag.manifest.vectors && !rag.semantic);
+  if (!$("ask-sem").disabled) $("ask-sem").textContent = A.enableSemantic(rag?.manifest?.modelDownloadMB ?? 120);
+}
+function focusBody(entry) {
+  select(entry);
+  entry.pivot.getWorldPosition(follow);
+  const dir = camera.position.clone().sub(follow).normalize();
+  controls.target.copy(follow);
+  camera.position.copy(follow).addScaledVector(dir, Math.max(entry.radiusScene * 6, 4));
+  followLocked = true;
+}
+async function runAsk(q) {
+  lastAsk = q;
+  const box = $("ask-results");
+  if (!(await ensureRag())) { box.textContent = ""; return; }
+  const res = await ask(rag, q, { k: 5, lang, includeProject: $("ask-proj").checked });
+  box.replaceChildren();
+  if (!res.length) { const d = document.createElement("div"); d.className = "empty"; d.textContent = t().ask.noResults; box.append(d); return; }
+  const hint = document.createElement("div");
+  hint.className = "where";
+  hint.textContent = t().ask.hint;
+  box.append(hint);
+  for (const { chunk: c } of res) {
+    const art = document.createElement("article");
+    const h = document.createElement("h3"), where = document.createElement("div"), p = document.createElement("p"), meta = document.createElement("div");
+    h.textContent = c.title;
+    where.className = "where";
+    where.textContent = `${t().ask.type[c.type] ?? c.type}${c.heading.includes(">") ? " · " + c.heading.split(" > ").slice(1).join(" > ") : ""}`;
+    const text = c.text.replace(/\s*---\s*(Nguồn|Source)\s*:[\s\S]*$/i, "").replace(/\s+/g, " ").trim(); // drop the attribution trailer: source/license are shown as structured fields
+    p.textContent = text.length > 360 ? text.slice(0, 360).replace(/\s\S*$/, "") + " …" : text;
+    meta.className = "meta";
+    const src = c.source?.[0];
+    if (src) {
+      const a = document.createElement("a");
+      a.href = src.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = src.name;
+      meta.append(`${t().ask.source}: `, a);
+      if (c.license) meta.append(` · ${c.license.split(/[;(]/)[0].trim()}`);
+    }
+    const entry = bodies.find((b) => b.slug === bodySlug(c.docId));
+    if (entry) {
+      const go = document.createElement("button");
+      go.textContent = t().ask.showOnModel;
+      go.onclick = () => focusBody(entry);
+      meta.append(go);
+    }
+    art.append(h, where, p, meta);
+    box.append(art);
+  }
+}
+$("ask-toggle").onclick = () => { if ($("ask").hidden) openAsk(); else $("ask").hidden = true; };
+$("ask-form").onsubmit = (e) => { e.preventDefault(); const q = $("ask-q").value.trim(); if (q) runAsk(q); };
+$("ask-proj").onchange = () => { if (lastAsk) runAsk(lastAsk); };
+$("ask-sem").onclick = async () => {
+  const btn = $("ask-sem"), prog = $("ask-prog");
+  btn.disabled = true; btn.textContent = t().ask.loadingModel; prog.hidden = false;
+  try {
+    await enableSemantic(rag, (f) => { prog.value = f; });
+  } catch (e) {
+    console.error(e);
+    $("ask-mode").textContent = t().ask.semanticError;
+    btn.disabled = false;
+    prog.hidden = true;
+    renderAskChrome();
+    return;
+  }
+  prog.hidden = true;
+  btn.disabled = false;
+  renderAskChrome();
+  if (lastAsk) runAsk(lastAsk);
+};
 
 // click (not drag) to pick
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -377,6 +487,8 @@ async function boot() {
       camera.position.copy(follow).addScaledVector(dir, dist);
       followLocked = true;
     }
+    const q = params.get("ask"); // deep link: ?ask=how+many+moons+does+Mars+have
+    if (q) { openAsk(); $("ask-q").value = q; runAsk(q); }
     frame();
   } catch (e) {
     console.error(e);

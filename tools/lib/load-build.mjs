@@ -15,5 +15,7 @@ export function loadBuild() {
     const raw = readFileSync(join(dir, "vectors.i8"));
     b.vectors = { ...meta, data: new Int8Array(raw.buffer, raw.byteOffset, raw.byteLength) };
   }
+  // Node-side query embedder (loads the model lazily on first use); the browser supplies its own.
+  if (b.vectors) b.embedQuery = async (q) => (await (await import("./embed.mjs")).embed([q], "query"))[0];
   return b;
 }

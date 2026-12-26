@@ -1,7 +1,10 @@
 {
-  "_note": "Static size budget for web/dist (checked by tools/budget.mjs, part of `npm run check -- --web`). Runtime frame-rate on real GPUs is NOT covered here.",
-  "js_gzip_kb": 200,
+  "_note": "Static size budget for web/dist (tools/budget.mjs, part of `npm run check -- --web`). entry_js blocks first paint; lazy_js, wasm and rag load on demand (Q&A / semantic search); the embedding model itself (~113 MB) is downloaded from the Hugging Face Hub and is not in dist. Runtime frame rate on real GPUs is NOT covered here.",
+  "entry_js_gzip_kb": 200,
+  "lazy_js_gzip_kb": 250,
   "css_gzip_kb": 10,
+  "wasm_mib": 30,
   "textures_mib": 8,
-  "data_kib": 400
+  "data_kib": 400,
+  "rag_mib": 8
 }
