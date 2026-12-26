@@ -15,7 +15,13 @@
     "test": "node --test web/src/",
     "web:dev": "npm run sync-web && npm --prefix web run dev",
     "web:build": "npm run sync-web && npm --prefix web run build",
-    "ingest:jpl:offline": "node tools/ingest-jpl-elements.mjs --offline"
+    "ingest:jpl:offline": "node tools/ingest-jpl-elements.mjs --offline",
+    "plan": "node tools/plan.mjs",
+    "ask": "node tools/ask.mjs",
+    "stats": "node tools/stats.mjs",
+    "golden": "node tools/golden.mjs",
+    "export-rag": "node tools/export-rag.mjs",
+    "check": "node tools/check.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

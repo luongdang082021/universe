@@ -13,7 +13,7 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 
 - `npm run build` — corpus → `build/chunks.json` + `build/bm25.json` (chunks split by heading, ≤300 words; BM25 with diacritic folding + bigrams). `npm run build:embed` additionally writes `build/vectors.i8` (int8, 384-d, `Xenova/multilingual-e5-small`; first run downloads the model). Retrieval libs in `tools/lib/` (`bm25`, `vec`, `retrieve`) are pure JS so the browser can reuse them.
 - `npm run query -- "câu hỏi" [-k 5] [--lang vi] [--type body] [--mode bm25|vec|hybrid]` — try retrieval (needs `build` first; hybrid needs `build:embed`).
-- `npm run eval` — golden-set check (`eval/golden.json`; recall@k at doc level + MRR for each available mode; exits 1 if the best mode is below `threshold`). Add cases whenever you add corpus content.
+- `npm run eval` — golden-set check (`eval/golden.json`; recall@k at doc level + MRR for each available mode; exits 1 if the best available mode is below its entry in `thresholds`). Add cases whenever you add corpus content.
 - `npm run ingest:nasa[:offline]` — regenerates `corpus/bodies/*` and `corpus/concepts/planet-comparison.*` from NASA fact-sheet snapshots in `sources/nasa-nssdca/`. These docs have `generated: true` and are overwritten on each run; to hand-edit one, remove that flag.
 
 - `node tools/ingest-wikipedia.mjs [--only slug,slug]` — pulls the topics in `sources/wikipedia/topics.json` (vi via interlanguage links; CC BY-SA, revision recorded; needs network, ~15 min because of rate limits, so use `--only` for single topics).
@@ -22,7 +22,15 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 
 Web app (`web/`): Vite + Three.js, plain JS (ADR-0005). `src/model.js` = pure simulation math (scales, orbits, spin); `src/main.js` = scene/UI; `src/i18n.js` = UI strings only. Physical data must come from `bodies.json`, never be hard-coded. Positions come from JPL Keplerian elements stored in the corpus (`data.elements`, ADR-0006) via the pure `src/ephemeris.js`; two scale modes (compressed / true), see `corpus/design/scale-and-motion.vi.md`. The Moon's phase/orientation are illustrative. `npm test` includes an accuracy gate against JPL Horizons reference vectors saved in `sources/jpl-horizons/` (offline; refresh with `node tools/fetch-horizons-reference.mjs`). Element table refresh: `node tools/ingest-jpl-elements.mjs` then `npm run ingest:nasa:offline`. Deep links for checking the UI: `?lang=en&select=saturn&date=2026-12-27&scale=true`.
 
-Not yet implemented: the `plan` tool. See `corpus/plans/architecture.vi.md`.
+Supporting tools (ADR-0007, all `npm run <name> -- args`):
+- `check [--embed] [--web]` — runs validate, golden id check, sync-web, build, eval, tests in order; use before finishing any change (CI runs it without `--embed`, i.e. BM25 gate only).
+- `plan new <plan|adr|design> "Title" [--tags a,b] [--links id,id] [--phase N]`, `plan status <id> <draft|active|done|superseded>`, `plan list [--type] [--status]` — create/update planning docs through the tool so they stay schema-valid (ADR numbers auto-increment).
+- `ask "question" [--json] [--lang] [-k]` — retrieval with source/license citations (what the web Q&A will show).
+- `stats [--strict]` — corpus health report (language pairs, chunk size distribution, licenses, unlinked plan docs).
+- `golden add "question" id[,id]` / `golden check` — manage `eval/golden.json`.
+- `export-rag` — packages `build/` (needs `build:embed`) into `web/public/rag/` for the Phase 5 browser RAG.
+- `build:embed` caches embeddings by sha1(model+text) in `build/embed-cache.json`: re-running after small corpus edits takes seconds. A plain `build` deletes the vectors (they would no longer match the chunks).
+ See `corpus/plans/architecture.vi.md`.
 
 ## Architecture rules
 

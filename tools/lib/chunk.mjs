@@ -20,18 +20,35 @@ export function chunkDoc({ fm, body }) {
   }
   flush();
 
+  // Wikipedia plain text separates paragraphs with single newlines, and some lines are very long:
+  // split on lines, then on sentences for oversize lines, then pack units up to MAX_WORDS.
+  const units = (text) => text.split(/\n+/).flatMap((line) => {
+    if (words(line) <= MAX_WORDS) return [line];
+    const out = [];
+    let cur = [];
+    for (const s of line.split(/(?<=[.!?])\s+/)) {
+      if (cur.length && words(cur.join(" ")) + words(s) > MAX_WORDS) { out.push(cur.join(" ")); cur = []; }
+      cur.push(s);
+    }
+    if (cur.length) out.push(cur.join(" "));
+    return out;
+  });
   const chunks = [];
   for (const s of sections) {
     let cur = [];
+    const start = chunks.length;
     const emit = () => {
-      if (cur.length) chunks.push({ heading: s.heading, text: cur.join("\n\n") });
+      if (cur.length) chunks.push({ heading: s.heading, text: cur.join("\n") });
       cur = [];
     };
-    for (const para of s.text.split(/\n{2,}/)) {
-      if (cur.length && words(cur.join(" ")) + words(para) > MAX_WORDS) emit();
-      cur.push(para);
+    for (const u of units(s.text)) {
+      if (cur.length && words(cur.join(" ")) + words(u) > MAX_WORDS) emit();
+      cur.push(u);
     }
     emit();
+    // fold a tiny trailing chunk of this section into its predecessor
+    const n = chunks.length;
+    if (n - start >= 2 && words(chunks[n - 1].text) < 40) { chunks[n - 2].text += "\n" + chunks[n - 1].text; chunks.pop(); }
   }
   return chunks.map((c, i) => ({
     id: `${fm.id}#${i}`,
@@ -42,6 +59,7 @@ export function chunkDoc({ fm, body }) {
     heading: c.heading,
     tags: fm.tags,
     source: fm.source ?? null,
+    license: fm.license ?? null,
     text: c.text,
   }));
 }

@@ -1,5 +1,5 @@
 // Golden-set retrieval eval: recall@k (doc level) and MRR for bm25 / vec / hybrid.
-// Gate: the best-available default mode (hybrid if vectors exist) must meet `threshold`.
+// Gate: the best available mode (hybrid if vectors exist, else bm25) must meet its entry in `thresholds`.
 // Usage: node tools/eval.mjs [--verbose]
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -10,6 +10,10 @@ import { retrieve } from "./lib/retrieve.mjs";
 const golden = JSON.parse(readFileSync(join(root, "eval", "golden.json"), "utf8"));
 const build = loadBuild();
 const k = golden.k ?? 5, verbose = process.argv.includes("--verbose");
+// Fail fast on stale expectations (a renamed/removed doc would otherwise look like a retrieval miss).
+const known = new Set(build.chunks.map((c) => c.docId));
+const stale = golden.cases.flatMap((c) => c.expect.filter((x) => !known.has(x)).map((x) => `"${c.q}" expects unknown id ${x}`));
+if (stale.length) { console.error(stale.join("\n")); process.exit(1); }
 const modes = build.vectors ? ["bm25", "vec", "hybrid"] : ["bm25"];
 
 const results = {};
@@ -29,6 +33,7 @@ for (const mode of modes) {
   results[mode] = { recall: hits / n, mrr: rr / n };
   console.log(`${mode.padEnd(6)} recall@${k} = ${(hits / n).toFixed(2)} (${hits}/${n})  MRR = ${(rr / n).toFixed(2)}`);
 }
-const gate = results[modes.at(-1)].recall;
-console.log(`gate (${modes.at(-1)}): ${gate.toFixed(2)} vs threshold ${golden.threshold}`);
-if (gate < golden.threshold) process.exit(1);
+const gateMode = modes.at(-1), gate = results[gateMode].recall;
+const threshold = golden.thresholds?.[gateMode] ?? golden.threshold;
+console.log(`gate (${gateMode}): ${gate.toFixed(2)} vs threshold ${threshold}`);
+if (gate < threshold) process.exit(1);

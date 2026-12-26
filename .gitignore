@@ -3,3 +3,4 @@ build/
 web/dist/
 .DS_Store
 web/public/data/bodies.json
+web/public/rag/

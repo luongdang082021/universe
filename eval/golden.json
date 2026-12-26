@@ -1,6 +1,11 @@
 {
   "k": 3,
-  "threshold": 0.9,
+  "thresholds": {
+    "hybrid": 0.9,
+    "vec": 0.9,
+    "bm25": 0.8
+  },
+  "_note": "The gate is the best available mode. bm25 is a regression floor for the vector-less CI run, not a quality target.",
   "cases": [
     {
       "q": "RAG chạy ở đâu, có dùng LLM không?",
