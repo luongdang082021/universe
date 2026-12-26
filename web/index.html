@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hệ Mặt Trời / Solar System</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="stage"></div>
+    <header id="bar">
+      <h1 id="title"></h1>
+      <span id="scale-note"></span>
+      <button id="lang" aria-label="Language">EN</button>
+    </header>
+    <aside id="info" hidden></aside>
+    <footer id="controls">
+      <button id="play"></button>
+      <label><span id="speed-label"></span>
+        <input id="speed" type="range" min="0" max="4" step="1" value="2" />
+        <output id="speed-out"></output>
+      </label>
+      <span id="clock"></span>
+      <span id="hint"></span>
+    </footer>
+    <div id="status"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+:root { color-scheme: dark; --fg: #e8ecf4; --muted: #9aa5bd; --panel: rgba(12, 16, 28, 0.78); --line: rgba(255, 255, 255, 0.14); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #04060d; color: var(--fg); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; overflow: hidden; }
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; }
+#bar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 16px; align-items: center; padding: 10px 16px; background: linear-gradient(#04060d, transparent); pointer-events: none; }
+#bar > * { pointer-events: auto; }
+#title { margin: 0; font-size: 18px; font-weight: 600; }
+#scale-note { color: #f2c46d; font-size: 12px; flex: 1; }
+button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font: inherit; cursor: pointer; }
+button:hover { border-color: var(--muted); }
+#info { position: fixed; top: 56px; right: 16px; width: 300px; max-height: calc(100% - 140px); overflow: auto; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; backdrop-filter: blur(6px); }
+#info h2 { margin: 0 0 2px; font-size: 18px; }
+#info .kind { color: var(--muted); margin-bottom: 8px; }
+#info dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+#info dt { color: var(--muted); }
+#info dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+#info .src { margin-top: 10px; color: var(--muted); font-size: 12px; }
+#controls { position: fixed; bottom: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 10px 16px; background: linear-gradient(transparent, #04060d); }
+#controls label { display: flex; gap: 8px; align-items: center; }
+#speed-out { min-width: 110px; color: var(--muted); }
+#clock { font-variant-numeric: tabular-nums; }
+#hint { color: var(--muted); font-size: 12px; margin-left: auto; }
+#status { position: fixed; inset: 0; display: grid; place-items: center; pointer-events: none; color: var(--muted); }
+.label { color: var(--fg); font-size: 12px; text-shadow: 0 0 4px #000, 0 0 2px #000; padding-top: 18px; pointer-events: none; white-space: nowrap; }
+.label.selected { color: #ffd479; font-weight: 600; }

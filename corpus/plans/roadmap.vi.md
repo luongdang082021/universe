@@ -6,7 +6,7 @@ lang: vi
 tags: [roadmap, phases]
 updated: 2026-12-27
 status: active
-links: [plan.phase-0, plan.phase-1, plan.phase-2, plan.phase-3, plan.phase-4, plan.phase-5, plan.phase-6, plan.architecture]
+links: [plan.phase-0, plan.phase-1, plan.phase-2, plan.phase-3, plan.phase-4, plan.phase-5, plan.phase-6, plan.architecture, adr.0005-web-stack]
 ---
 
 # Lộ trình tổng thể

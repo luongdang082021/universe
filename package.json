@@ -10,7 +10,11 @@
     "query": "node tools/query.mjs",
     "eval": "node tools/eval.mjs",
     "ingest:nasa": "node tools/ingest-nasa.mjs",
-    "ingest:nasa:offline": "node tools/ingest-nasa.mjs --offline"
+    "ingest:nasa:offline": "node tools/ingest-nasa.mjs --offline",
+    "sync-web": "node tools/sync-web.mjs",
+    "test": "node --test web/src/",
+    "web:dev": "npm run sync-web && npm --prefix web run dev",
+    "web:build": "npm run sync-web && npm --prefix web run build"
   },
   "dependencies": {
     "ajv": "^8.17.1",

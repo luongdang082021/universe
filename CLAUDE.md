@@ -18,7 +18,11 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 
 - `node tools/ingest-wikipedia.mjs [--only slug,slug]` — pulls the topics in `sources/wikipedia/topics.json` (vi via interlanguage links; CC BY-SA, revision recorded; needs network, ~15 min because of rate limits, so use `--only` for single topics).
 
-Not yet implemented: `plan`, `sync-web`, and the `web/` app. See `corpus/plans/architecture.vi.md`.
+- `npm run sync-web` — corpus → `web/public/data/bodies.json` (git-ignored, generated). `npm run web:dev` / `npm run web:build` run it first, then Vite in `web/` (own `package.json`; run `npm install` inside `web/` once). `npm test` runs the pure-model unit tests in `web/src/`.
+
+Web app (`web/`): Vite + Three.js, plain JS (ADR-0005). `src/model.js` = pure simulation math (scales, orbits, spin); `src/main.js` = scene/UI; `src/i18n.js` = UI strings only. Physical data must come from `bodies.json`, never be hard-coded. Phase 2 uses a compressed scale and circular orbits with illustrative start phases (see `corpus/design/scale-and-motion.vi.md`); Phase 3 replaces them. Deep link for checking the UI: `?lang=en&select=saturn`.
+
+Not yet implemented: the `plan` tool. See `corpus/plans/architecture.vi.md`.
 
 ## Architecture rules
 
