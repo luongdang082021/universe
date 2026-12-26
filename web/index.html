@@ -8,16 +8,16 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="stage"></div>
+    <div id="stage" role="img" aria-label="3D model of the Solar System / Mô hình 3D Hệ Mặt Trời"></div>
     <header id="bar">
       <h1 id="title"></h1>
       <span id="scale-note"></span>
-      <button id="ask-toggle"></button>
+      <button id="ask-toggle" aria-controls="ask" aria-expanded="false"></button>
       <button id="fx"></button>
       <button id="scale"></button>
       <button id="lang" aria-label="Language">EN</button>
     </header>
-    <aside id="ask" hidden>
+    <aside id="ask" hidden aria-label="Q&amp;A">
       <form id="ask-form">
         <input id="ask-q" type="search" autocomplete="off" />
         <button id="ask-go" type="submit"></button>
@@ -30,7 +30,7 @@
       <label id="ask-proj-row"><input id="ask-proj" type="checkbox" /> <span id="ask-proj-l"></span></label>
       <div id="ask-results" aria-live="polite"></div>
     </aside>
-    <aside id="info" hidden></aside>
+    <aside id="info" hidden aria-live="polite"></aside>
     <footer id="controls">
       <button id="play"></button>
       <label><span id="speed-label"></span>

@@ -31,8 +31,12 @@ const t = () => STR[lang];
 
 // ---------- renderer, scene, post-processing
 const stage = $("stage");
+// Phase 6: weaker devices get a lower pixel ratio; users who ask for less motion start paused.
+const coarse = matchMedia("(pointer: coarse)").matches;
+const MAX_DPR = coarse ? 1.5 : 2;
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_DPR));
 stage.appendChild(renderer.domElement);
 const labelRenderer = new CSS2DRenderer();
 labelRenderer.domElement.style.cssText = "position:fixed;inset:0;pointer-events:none";
@@ -173,7 +177,7 @@ const bodyOf = (slug) => bodies.find((b) => b.slug === slug);
 
 // ---------- state & UI
 let jd = params.get("date") ? jdFromDate(new Date(params.get("date") + "T00:00:00Z")) : jdFromDate(new Date());
-let playing = true, speedIdx = 2, selected = null, followLocked = false;
+let playing = !reducedMotion, speedIdx = 2, selected = null, followLocked = false;
 let rag = null, ragLoading = null, lastAsk = null; // browser RAG state (loaded lazily)
 const orbitOf = (b) => (b.isComet ? osculatingPath(b.data.data, 720) : orbitPath(b.data.data.elements, jd));
 
@@ -200,6 +204,8 @@ function renderStatic() {
   $("scale-note").textContent = t().scaleNote[mode];
   $("scale").textContent = t().scaleBtn[mode];
   $("fx").textContent = t().fx[fxOn];
+  $("fx").setAttribute("aria-pressed", String(fxOn));
+  $("play").setAttribute("aria-pressed", String(!playing));
   $("hint").textContent = t().hint;
   $("speed-label").textContent = t().speed;
   $("play").textContent = playing ? t().pause : t().play;
@@ -277,7 +283,7 @@ function ensureRag() {
   ragLoading ??= loadRag(BASE).then((r) => { rag = r ?? false; renderAskChrome(); return rag; }).catch((e) => { console.error(e); rag = false; renderAskChrome(); return false; });
   return ragLoading;
 }
-function openAsk() { $("ask").hidden = false; ensureRag(); renderAskChrome(); }
+function openAsk() { $("ask").hidden = false; $("ask-toggle").setAttribute("aria-expanded", "true"); setTimeout(() => $("ask-q").focus(), 0); ensureRag(); renderAskChrome(); }
 function renderAskChrome() {
   const A = t().ask;
   const status = rag === null ? (ragLoading ? A.loadingRag : "") : rag === false ? A.noRag : rag.semantic ? A.modeSemantic : A.modeKeyword;
@@ -331,7 +337,13 @@ async function runAsk(q) {
     box.append(art);
   }
 }
-$("ask-toggle").onclick = () => { if ($("ask").hidden) openAsk(); else $("ask").hidden = true; };
+function closeAsk() { $("ask").hidden = true; $("ask-toggle").setAttribute("aria-expanded", "false"); $("ask-toggle").focus(); }
+$("ask-toggle").onclick = () => { if ($("ask").hidden) openAsk(); else closeAsk(); };
+addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  if (!$("ask").hidden) closeAsk();
+  else if (selected && !$("info").hidden) { $("info").hidden = true; selected = null; }
+});
 $("ask-form").onsubmit = (e) => { e.preventDefault(); const q = $("ask-q").value.trim(); if (q) runAsk(q); };
 $("ask-proj").onchange = () => { if (lastAsk) runAsk(lastAsk); };
 $("ask-sem").onclick = async () => {
@@ -377,7 +389,7 @@ renderer.domElement.addEventListener("pointerup", (e) => {
 
 function resize() {
   renderer.setSize(innerWidth, innerHeight);
-  composer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  composer.setPixelRatio(Math.min(devicePixelRatio, MAX_DPR));
   composer.setSize(innerWidth, innerHeight);
   labelRenderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
@@ -437,8 +449,21 @@ function updatePositions() {
   }
 }
 
+// Adaptive quality: if the first seconds render slowly, turn bloom off once (unless ?fx was explicit).
+const perf = { frames: 0, ms: 0, done: params.has("fx") };
+function watchPerformance(rawDt) {
+  if (perf.done || !fxOn) return;
+  if (++perf.frames <= 10) return; // ignore warm-up
+  perf.ms += rawDt * 1000;
+  if (perf.frames >= 70) {
+    perf.done = true;
+    if (perf.ms / 60 > 45) { fxOn = false; $("status").textContent = ""; renderStatic(); $("credits").textContent += ` · ${t().autoFx}`; }
+  }
+}
 function frame() {
-  const dt = Math.min(clock.getDelta(), 0.1);
+  const raw = clock.getDelta();
+  watchPerformance(raw);
+  const dt = Math.min(raw, 0.1);
   if (playing) jd += dt * SPEEDS[speedIdx];
   updatePositions();
   for (const b of bodies) {

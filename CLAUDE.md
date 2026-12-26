@@ -24,6 +24,8 @@ Web app (`web/`): Vite + Three.js, plain JS (ADR-0005). `src/model.js` = pure si
 
 Phase 5 (ADR-0008): the Q&A panel (`web/src/rag.js`) loads `web/public/rag/` (`npm run check` runs build + export-rag; `rag.test.js` skips if `web/public/rag` is missing). It imports `tools/lib/retrieve.mjs`, so Node and browser share retrieval code. Keyword search is the default; semantic search is opt-in (downloads the ~113 MB model from the Hugging Face Hub in the browser). `SHOT_DEBUG=1` makes the screenshot tool print every response/console line; it also accepts `--eval`, `--waitfor`.
 
+Phase 6: `.github/workflows/check.yml` also deploys `web/dist` to GitHub Pages on `main` (needs Pages source = GitHub Actions). The page auto-disables bloom if the first frames are slow unless `?fx=` is given.
+
 Deep links for checking the UI: `?lang=en&select=saturn&date=2026-12-27&scale=true` (also `ask=<question>`).
 
 Supporting tools (ADR-0007, all `npm run <name> -- args`):

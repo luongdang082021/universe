@@ -45,3 +45,15 @@ button:hover { border-color: var(--muted); }
 #info .desc-src a { color: inherit; }
 #info .ask-more { margin-top: 8px; font-size: 12px; padding: 3px 8px; }
 [hidden] { display: none !important; }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #8fb8ff; outline-offset: 2px; }
+@media (max-width: 720px) {
+  #bar { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  #bar h1 { font-size: 16px; }
+  #scale-note { flex-basis: 100%; order: 5; }
+  button { padding: 8px 12px; min-height: 40px; }
+  #credits { top: auto; bottom: 96px; left: 10px; max-width: calc(100% - 20px); font-size: 10px; }
+  #info, #ask { left: 8px; right: 8px; top: auto; bottom: 150px; width: auto; max-height: 38vh; z-index: 10; background: rgba(12, 16, 28, 0.94); }
+  #controls { gap: 8px; padding: 8px 10px; }
+  #hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
