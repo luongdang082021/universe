@@ -4,7 +4,10 @@
   "type": "module",
   "description": "Solar system simulation (static site) backed by a RAG corpus",
   "scripts": {
-    "validate": "node tools/validate.mjs"
+    "validate": "node tools/validate.mjs",
+    "build": "node tools/build.mjs",
+    "query": "node tools/query.mjs",
+    "eval": "node tools/eval.mjs"
   },
   "dependencies": {
     "ajv": "^8.17.1",

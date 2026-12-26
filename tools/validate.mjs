@@ -1,34 +1,21 @@
 // Validate every corpus document: frontmatter schema, filename convention,
 // unique (id, lang), and that every `links` entry resolves to an existing id.
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join, basename, relative } from "node:path";
-import { fileURLToPath } from "node:url";
 import Ajv from "ajv";
-import { parse } from "yaml";
+import { root, corpusDir, walk, readDoc } from "./lib/corpus.mjs";
 
-const root = join(fileURLToPath(import.meta.url), "..", "..");
-const corpusDir = join(root, "corpus");
 const schema = JSON.parse(readFileSync(join(root, "schema", "doc.schema.json"), "utf8"));
 const validateSchema = new Ajv({ allErrors: true }).compile(schema);
-
-function* walk(dir) {
-  for (const name of readdirSync(dir)) {
-    const p = join(dir, name);
-    if (statSync(p).isDirectory()) yield* walk(p);
-    else if (name.endsWith(".md")) yield p;
-  }
-}
 
 const errors = [];
 const docs = [];
 const err = (file, msg) => errors.push(`${relative(root, file)}: ${msg}`);
 
 for (const file of walk(corpusDir)) {
-  const text = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  const m = text.match(/^---\n([\s\S]*?)\n---\n/);
-  if (!m) { err(file, "missing YAML frontmatter"); continue; }
-  let fm;
-  try { fm = parse(m[1]); } catch (e) { err(file, `invalid YAML: ${e.message}`); continue; }
+  const d = readDoc(file);
+  if (d.error) { err(file, d.error); continue; }
+  const fm = d.fm;
   if (!validateSchema(fm)) {
     for (const e of validateSchema.errors) err(file, `${e.instancePath || "/"} ${e.message}`);
     continue;

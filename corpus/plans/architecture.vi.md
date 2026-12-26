@@ -29,4 +29,4 @@ links: [adr.0001-corpus-single-source, adr.0002-rag-runtime, adr.0003-stack]
 
 `ingest` (lấy dữ liệu nguồn), `validate`, `build`, `query`, `eval` (golden set, recall@k), `plan` (thêm/cập nhật tài liệu kế hoạch đúng schema), `sync-web` (xuất `bodies.json` cho web).
 
-Trạng thái hiện tại: chỉ `validate` đã có (Phase 0); các tool còn lại làm ở Phase 1.
+Trạng thái hiện tại: đã có `validate`, `build` (chunk + BM25), `query`, `eval`. Chưa có `ingest`, embedding/hybrid, `plan`, `sync-web`.

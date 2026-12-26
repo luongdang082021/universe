@@ -11,7 +11,11 @@ Static website (no backend) simulating the Solar System, backed by a RAG knowled
 - `npm install`
 - `npm run validate` — validates every document in `corpus/` (frontmatter schema, filename `<slug>.<lang>.md`, unique `(id, lang)`, `links` resolve to existing ids). Must pass before finishing any corpus change.
 
-Other tools (`ingest`, `build`, `query`, `eval`, `plan`, `sync-web`) and the `web/` app are planned (Phase 1+), not yet implemented. See `corpus/plans/architecture.vi.md`.
+- `npm run build` — corpus → `build/chunks.json` + `build/bm25.json` (chunks split by heading, ≤300 words; BM25 with diacritic folding + bigrams, serializable so the browser can reuse `tools/lib/bm25.mjs`).
+- `npm run query -- "câu hỏi" [-k 5] [--lang vi] [--type body]` — try retrieval from the CLI (needs `build` first).
+- `npm run eval` — golden-set retrieval check (`eval/golden.json`: recall@k at doc level + MRR; exits 1 below `threshold`). Add cases whenever you add corpus content.
+
+Not yet implemented: `ingest`, embeddings/hybrid search, `plan`, `sync-web`, and the `web/` app. See `corpus/plans/architecture.vi.md`.
 
 ## Architecture rules
 
