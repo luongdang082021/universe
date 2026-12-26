@@ -30,4 +30,4 @@ Các hàm này nằm trong `web/src/model.js`. Chế độ tỷ lệ thật sẽ
 - Đường quỹ đạo vẽ theo yếu tố tại thời điểm bắt đầu hoặc lúc bấm "Hôm nay"/đổi chế độ; yếu tố đổi chậm theo thế kỷ nên không vẽ lại mỗi khung hình.
 - Mặt Trăng: elip quanh Trái Đất với khoảng cách, độ lệch tâm, độ nghiêng và chu kỳ lấy từ NASA Planetary Fact Sheet; pha và hướng quỹ đạo là giá trị minh họa (giao diện có ghi chú). Chế độ nén đặt Mặt Trăng cách Trái Đất vài lần bán kính để còn nhìn thấy.
 - Tự quay theo `rotation_period_h` (dấu âm là quay ngược), nghiêng trục theo `obliquity_deg`. Ở tốc độ mô phỏng cao hình quay bị răng cưa thời gian (aliasing).
-- Tốc độ: 1, 10, 30, 365, 3650 ngày/giây.
+- Tốc độ (giây mô phỏng trên mỗi giây thật): 1 (thời gian thực), 1 phút, 1 giờ, 6 giờ, 1 ngày (mặc định), 7 ngày, 30 ngày, 1 năm, 10 năm. Dưới 1 ngày/giây, đồng hồ hiển thị cả giờ UTC.
